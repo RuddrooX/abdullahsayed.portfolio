@@ -9,8 +9,8 @@ import json
 import os
 import urllib.request
 
-NEED = {"a full-time sales rep": 40, "an outbound sales rep": 35,
-        "someone for inbound leads": 30, "an account manager": 30}
+NEED = {"a full-time sales rep": 40, "an outbound campaign": 35, "more booked meetings": 35,
+        "my sales funnel set up": 30, "my leads followed up": 30}
 START = {"as soon as possible": 30, "next month": 20, "in a few months": 5}
 MARKET = {"the US": 15, "the UK": 15, "several countries": 15, "Bangladesh": 10}
 FREE_MAIL = {"gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "icloud.com"}

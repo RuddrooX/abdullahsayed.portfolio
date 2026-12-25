@@ -3,6 +3,9 @@
 /* Some phones say they can hover, which leaves a tapped button looking picked */
 @custom-variant hover (@media (hover: hover) and (pointer: fine) { &:hover });
 @custom-variant tall (@media (min-height: 600px));
+@custom-variant taller {
+  @media (min-height: 690px), (min-width: 1024px) and (min-height: 640px) { @slot; }
+}
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {

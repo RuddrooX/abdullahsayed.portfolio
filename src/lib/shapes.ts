@@ -1,9 +1,8 @@
 import land from "@/data/land.json";
-import portrait from "@/data/portrait.json";
 import scenes from "@/data/scenes.json";
 
-/** Where a dot should be. x and y are in the shape's own units, light is 0 to 1. */
-export type Spot = { x: number; y: number; size: number; light: number; blue: boolean; jump: boolean };
+/** Where a dot should be. x and y are in the shape's own units, light is 0 to 1, blue is 0 (white) to 1. */
+export type Spot = { x: number; y: number; size: number; light: number; blue: number; jump: boolean };
 export type Shape = {
   width: number; height: number; count: number;
   /** Stretch to fill the space instead of keeping the proportions */
@@ -20,7 +19,7 @@ const chance = (i: number, salt = 1) => { const n = Math.sin(i * 127.1 + salt * 
 
 const fixed = (width: number, height: number, dots: Dot[]): Shape => ({
   width, height, count: dots.length,
-  place(i, _time, _picked, spot) { Object.assign(spot, dots[i], { blue: !!dots[i].blue }); },
+  place(i, _time, _picked, spot) { Object.assign(spot, dots[i], { blue: dots[i].blue ? 1 : 0 }); },
 });
 
 /* ---------- Globe ---------- */
@@ -59,7 +58,7 @@ const globeShape: Shape = {
     if (i >= lines.length) {
       const [x, y, z] = project(ground[i - lines.length]);
       const shown = z > -0.12;
-      spot.x = x; spot.y = y; spot.blue = false;
+      spot.x = x; spot.y = y; spot.blue = 0;
       spot.size = shown ? 0.0066 * (0.75 + Math.max(0, z) * 0.55) : 0;
       spot.light = shown ? Math.max(0.12, 0.2 + z * 0.75) : 0;
       return;
@@ -67,7 +66,7 @@ const globeShape: Shape = {
     const { line, t, point } = lines[i], [x, y, z] = project(point);
     const behind = (((time * 0.00019 + line * 0.25) % 1) * 1.35) - t, lit = behind >= 0 && behind < 0.32;
     const hidden = z < 0 && Math.hypot(x - 1, y - 1) < 1;
-    spot.x = x; spot.y = y; spot.blue = true;
+    spot.x = x; spot.y = y; spot.blue = 1;
     spot.size = hidden ? 0 : lit && behind < 0.06 ? 0.0155 : 0.0078;
     spot.light = hidden ? 0 : lit ? 1 - behind * 2 : 0.34;
   },
@@ -98,18 +97,18 @@ const busShape: Shape = {
     const swing = 0.5 - 0.5 * Math.cos(time * 0.00023), at = 0.06 + 0.88 * swing;
     if (i < bus.length) {
       const [x, y] = along(at), dot = bus[i];
-      Object.assign(spot, dot, { x: x + dot.x, y: y + dot.y });
+      Object.assign(spot, dot, { x: x + dot.x, y: y + dot.y, blue: dot.blue ? 1 : 0 });
       return;
     }
     const n = i - bus.length;
     if (n < STOPS * RING) {
       const stop = Math.floor(n / RING), t = 0.04 + (stop / (STOPS - 1)) * 0.92, [x, y] = along(t), turn = (n % RING) / RING * 6.283;
       const passed = Math.abs(at - t) < 0.05 ? 1.35 : 1;
-      Object.assign(spot, { x: x + Math.cos(turn) * 8 * passed, y: y + Math.sin(turn) * 8 * passed, size: 1.7, light: 1, blue: false });
+      Object.assign(spot, { x: x + Math.cos(turn) * 8 * passed, y: y + Math.sin(turn) * 8 * passed, size: 1.7, light: 1, blue: 0 });
       return;
     }
     const t = (n - STOPS * RING) / (ROAD - 1), [x, y] = along(t);
-    Object.assign(spot, { x, y, size: 1.6, light: t < at ? 1 : 0.4, blue: true });
+    Object.assign(spot, { x, y, size: 1.6, light: t < at ? 1 : 0.4, blue: 1 });
   },
 };
 
@@ -143,27 +142,32 @@ const wall = Array.from({ length: TIERS * ROWS }, (_, n) => {
   return Array.from({ length: across }, (_, k) => ({ x: 0.5 + (k - (across - 1) / 2) / WIDE, y, tier, row }));
 }).flat();
 const LEADS = 54, OUT = 5;
+const smooth = (v: number) => { const t = Math.max(0, Math.min(1, v)); return t * t * (3 - 2 * t); };
+/** Fills a dot as the reader passes it: dim, then white in its own step, then blue. at and from are in steps. */
+function fill(spot: Spot, at: number, step: number, from: number, small: number, big: number) {
+  const on = smooth((at - from) / 0.22), past = smooth((at - step - 0.94) / 0.22), here = smooth((at - step + 0.1) / 0.2);
+  spot.blue = 1 - on * (1 - past);
+  spot.light = 0.34 + 0.24 * here * (1 - on) + 0.66 * on;
+  spot.size = small + (big - small) * on * (1 - past * 0.45);
+}
 /** picked is how far down the funnel the reader is, from 0 to 5 */
 const funnel: Shape = {
   width: 1, height: 1, count: wall.length + LEADS + OUT, stretch: true, natural: 300,
   place(i, time, picked, spot) {
     if (i < wall.length) {
-      const dot = wall[i], at = Math.min(TIERS - 1, Math.floor(picked)), full = (picked - at) / 0.55 * ROWS;
-      const here = dot.tier === at, filled = here && dot.row <= full;
+      const dot = wall[i];
       spot.x = dot.x; spot.y = dot.y;
-      spot.blue = !filled;
-      spot.light = filled || dot.tier < at ? 1 : here ? 0.7 : 0.36;
-      spot.size = filled ? 3.5 : dot.tier < at ? 2.8 : 2.1;
-      return;
+      return fill(spot, picked + 0.12, dot.tier, dot.tier + dot.row * 0.11, 2.1, 3.5);
     }
     const n = i - wall.length, t = (chance(n, 8) + time * 0.00016 * (0.7 + chance(n, 9) * 0.6)) % 1;
-    spot.blue = false; spot.jump = t < 0.03;
+    spot.blue = 0; spot.jump = t < 0.03;
     if (n < LEADS) { // leads dropping into the mouth
       spot.x = 0.5 + (chance(n, 6) - 0.5) * (1.08 - t * 0.14); spot.y = -0.17 + t * 0.17;
       spot.light = Math.min(1, t * 5) * 0.8; spot.size = 2;
     } else { // customers leaving the spout
-      spot.x = 0.5; spot.y = 1 + (((n - LEADS) / OUT + time * 0.00016) % 1) * 0.12;
-      spot.jump = spot.y < 1.01; spot.light = 1 - (spot.y - 1) * 7; spot.size = 3;
+      const down = ((n - LEADS) / OUT + time * 0.00016) % 1;
+      spot.x = 0.5; spot.y = 1 + down * 0.12; spot.jump = down < 0.08;
+      spot.light = (1 - down * 0.85) * Math.min(1, down * 8); spot.size = 3;
     }
   },
 };
@@ -172,26 +176,16 @@ const funnel: Shape = {
 
 const ACROSS = 11, UP = 4;
 const steps = [0, 1, 2, 3, 4].flatMap((year) => Array.from({ length: ACROSS * UP * (year + 1) }, (_, k) => ({ year, column: k % ACROSS, row: Math.floor(k / ACROSS) })));
+/** Each year stacks on the one before. picked goes from 0 to 5. */
 const career: Shape = {
   width: 5, height: 1, count: steps.length, stretch: true,
-  place(i, time, picked, spot) {
-    const { year, column, row } = steps[i], here = year === picked;
-    const wave = Math.sin(time * 0.0016 - column * 0.35 - year * 1.4 + row * 0.25);
+  place(i, _time, picked, spot) {
+    const { year, column, row } = steps[i];
     spot.x = year + 0.09 + (column / (ACROSS - 1)) * 0.82;
     spot.y = 0.97 - (row / (UP * 5 - 1)) * 0.92;
-    spot.blue = !here;
-    spot.light = here ? 1 : year < picked ? 0.85 : 0.36;
-    spot.size = (here ? 2.9 : 2) * (1 + 0.14 * wave);
+    fill(spot, picked + 0.12, year, year + (row / (UP * (year + 1))) * 0.5, 2, 2.9);
   },
 };
-
-/* ---------- Portrait ---------- */
-
-const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
-const face: Dot[] = [...portrait.dots]
-  .map((letter, i) => ({ x: (i % portrait.columns) + 0.5, y: Math.floor(i / portrait.columns) + 0.5, size: 0.08 + 0.47 * (ALPHABET.indexOf(letter) / 63), light: 1 }))
-  .filter((dot) => dot.size > 0.14)
-  .map((dot, i) => ({ dot, order: chance(i, 7) })).sort((a, b) => a.order - b.order).map(({ dot }) => dot);
 
 export const shapes = {
   globe: globeShape,
@@ -201,7 +195,6 @@ export const shapes = {
   "elevate-living-estates": fixed(320, 196, houses),
   funnel,
   career,
-  portrait: fixed(portrait.columns, portrait.dots.length / portrait.columns, face),
 } satisfies Record<string, Shape>;
 export type ShapeName = keyof typeof shapes;
 export const most = Math.max(...Object.values(shapes).map((shape) => shape.count));

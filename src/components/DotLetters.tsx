@@ -18,3 +18,15 @@ export function Logo({ size = "size-[27px]" }: { size?: string }) {
     </span>
   );
 }
+
+const word = (text: string) =>
+  ([...text] as Letter[]).map((letter, i) => <DotLetter key={i} letter={letter} className="h-auto min-w-0 flex-1" />);
+
+export function Wordmark() {
+  return (
+    <div role="img" aria-label="Abdullah Sayed" className="flex flex-col gap-4 md:flex-row md:gap-[4.2%]">
+      <span className="flex gap-[3.6%] md:flex-[8]">{word("ABDULLAH")}</span>
+      <span className="flex w-[62.5%] gap-[3.6%] text-sky md:w-auto md:flex-[5]">{word("SAYED")}</span>
+    </div>
+  );
+}

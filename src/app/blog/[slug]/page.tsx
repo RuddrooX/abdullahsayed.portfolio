@@ -37,7 +37,7 @@ export default async function PostPage({ params }: Props) {
           <Article tokens={post.body} />
           <aside className="mt-12 rounded-[22px] bg-tint p-6 md:p-8">
             <p className="mt-0! text-[22px] leading-snug font-medium tracking-tight">{post.ask}</p>
-            <a href="#contact" className="btn mt-5">Work with me</a>
+            <a href="#contact" className="btn mt-5">Start my project</a>
           </aside>
         </div>
       </article>

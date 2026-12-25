@@ -4,7 +4,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { cities, globe, most, project, shapes, type Shape, type ShapeName, type Spot } from "@/lib/shapes";
 
-const LEVELS = 8;
+const LEVELS = 10, TINTS = 6;
+/** White to blue in a few steps */
+const tints = Array.from({ length: TINTS + 1 }, (_, i) => { const t = i / TINTS; return `rgb(${Math.round(255 - 164 * t)} ${Math.round(255 - 114 * t)} 255)`; });
 
 /**
  * One field of dots for the whole page. Every element with data-shape is a place for it to settle,
@@ -22,12 +24,12 @@ export function DotStage() {
     if (!places.length) return;
 
     const x = new Float32Array(most), y = new Float32Array(most), size = new Float32Array(most), light = new Float32Array(most);
-    const blue = new Uint8Array(most), pace = Float32Array.from({ length: most }, () => 0.045 + Math.random() * 0.075);
-    const spot: Spot = { x: 0, y: 0, size: 0, light: 0, blue: false, jump: false };
+    const blue = new Float32Array(most), pace = Float32Array.from({ length: most }, () => 0.08 + Math.random() * 0.1);
+    const spot: Spot = { x: 0, y: 0, size: 0, light: 0, blue: 0, jump: false };
     let width = 0, height = 0, request = 0, last = 0;
     let place: (typeof places)[number] | null = null, name = "", since = 0, boxLeft = 0, boxTop = 0;
     let mouse: { x: number; y: number } | null = null, tap = { x: 0, y: 0, time: -9999 };
-    let drag: number | null = null, awake = false;
+    let drag: number | null = null, awake = false, held = 0;
 
     const resize = () => {
       const density = Math.min(2, devicePixelRatio || 1);
@@ -77,11 +79,17 @@ export function DotStage() {
       const now = nearest(), box = now.box.getBoundingClientRect(), wanted = now.box.dataset.shape as ShapeName;
       c.clearRect(0, 0, width, height);
       const first = !place;
+      const shape: Shape = shapes[wanted], steps = Number(now.box.dataset.held ?? 0);
+      // How far the reader is through a held section, read here so nothing waits for React
+      if (steps) {
+        const outer = now.section.getBoundingClientRect(), distance = outer.height - (now.section.firstElementChild as HTMLElement).offsetHeight;
+        const goal = distance > 50 ? Math.max(0, Math.min(steps, (-outer.top / distance) * steps)) : Number(now.box.dataset.picked) + 0.9;
+        held = place !== now || still.matches ? goal : held + (goal - held) * (1 - 0.62 ** step);
+      }
       if (now !== place || wanted !== name) {
         if (now !== place) [boxLeft, boxTop] = [box.left, box.top];
         [place, name, since] = [now, wanted, time];
       }
-      const shape: Shape = shapes[wanted], picked = Number(now.box.dataset.picked ?? 0);
       const unit = Math.min(box.width / shape.width, box.height / shape.height);
       const ux = shape.stretch ? box.width / shape.width : unit, uy = shape.stretch ? box.height / shape.height : unit;
       const left = box.left + (box.width - ux * shape.width) / 2, top = box.top + (box.height - uy * shape.height) / 2;
@@ -89,7 +97,7 @@ export function DotStage() {
       // Dots ride along with the page while it scrolls, so they never lag behind their section
       const dx = box.left - boxLeft, dy = box.top - boxTop;
       [boxLeft, boxTop] = [box.left, box.top];
-      const calm = still.matches ? 1 : Math.min(1, Math.max(0, (time - since - 900) / 900));
+      const calm = still.matches ? 1 : Math.min(1, Math.max(0, (time - since - 300) / 500));
       const clock = still.matches ? 4000 : time;
       const ring = (time - tap.time) / 750;
 
@@ -102,7 +110,7 @@ export function DotStage() {
       for (let i = 0; i < most; i++) {
         const shown = i < shape.count;
         spot.jump = false;
-        shape.place(shown ? i : i % shape.count, clock, picked, spot);
+        shape.place(shown ? i : i % shape.count, clock, held, spot);
         let tx = left + spot.x * ux, ty = top + spot.y * uy;
         if (first && !still.matches) {
           x[i] = tx + (Math.random() - 0.5) * width * 1.1;
@@ -118,25 +126,24 @@ export function DotStage() {
           tx += (ax / away) * push; ty += (ay / away) * push;
         }
         const goal = shown ? spot.size * grow : 0, bright = shown ? spot.light : 0;
-        const k = still.matches || spot.jump ? 1 : 1 - (1 - pace[i] - (0.34 - pace[i]) * calm) ** step;
+        const k = still.matches || spot.jump ? 1 : 1 - (1 - pace[i] - ((steps ? 0.6 : 0.34) - pace[i]) * calm) ** step;
         x[i] += dx + (tx - x[i] - dx) * k;
         y[i] += dy + (ty - y[i] - dy) * k;
         size[i] += (goal - size[i]) * Math.min(1, k * 1.3);
         light[i] += (bright - light[i]) * Math.min(1, k * 1.3);
-        if (light[i] < 0.55 || calm > 0) blue[i] = spot.blue ? 1 : 0;
-        else if (shown && Math.abs(tx - x[i]) + Math.abs(ty - y[i]) < 60) blue[i] = spot.blue ? 1 : 0;
+        if (shown) blue[i] += (spot.blue - blue[i]) * Math.min(1, k * 1.3);
 
         const r = size[i];
         if (r < 0.12 || light[i] < 0.03 || x[i] < -9 || x[i] > width + 9 || y[i] < -9 || y[i] > height + 9) continue;
-        const key = Math.ceil(light[i] * LEVELS) * 2 + blue[i];
+        const key = Math.ceil(light[i] * LEVELS) * 8 + Math.round(blue[i] * TINTS);
         let group = paths.get(key);
         if (!group) paths.set(key, (group = new Path2D()));
         group.moveTo(x[i] + r, y[i]);
         group.arc(x[i], y[i], r, 0, 6.284);
       }
       for (const [key, group] of paths) {
-        c.globalAlpha = Math.min(1, (key >> 1) / LEVELS);
-        c.fillStyle = key & 1 ? "#5b8dff" : "#fff";
+        c.globalAlpha = Math.min(1, (key >> 3) / LEVELS);
+        c.fillStyle = tints[key & 7];
         c.fill(group);
       }
       c.globalAlpha = 1;

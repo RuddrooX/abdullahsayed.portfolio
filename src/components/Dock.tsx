@@ -9,7 +9,8 @@ import { JumpLink } from "./JumpLink";
 const items = [
   { id: "work", label: "Work", wide: false },
   { id: "funnel", label: "Funnel", wide: true },
-  { id: "journey", label: "Journey", wide: false },
+  { id: "journey", label: "Journey", wide: true },
+  { id: "proof", label: "Proof", wide: false },
 ];
 const cell = "min-h-[46px] min-w-11 items-center justify-center rounded-[13px] px-[9px] text-base font-medium hover:bg-tint hover:text-ink sm:px-3.5";
 
@@ -39,7 +40,7 @@ export function Dock() {
 
   return (
     <nav aria-label="Main" className="fixed bottom-[max(14px,env(safe-area-inset-bottom))] left-1/2 z-20 flex w-max -translate-x-1/2 items-center gap-0.5 rounded-[19px] border border-line bg-card p-1.5 whitespace-nowrap text-mute shadow-[0_10px_30px_rgb(10_26_58/.2)]">
-      <JumpLink aria-label="Home" className={`${cell} hidden text-ink min-[361px]:flex`}><Logo size="size-5" /></JumpLink>
+      <JumpLink aria-label="Home" className={`${cell} hidden text-ink ${path === "/" ? "min-[361px]:flex" : "min-[400px]:flex"}`}><Logo size="size-5" /></JumpLink>
       {items.map((item) => (
         <JumpLink key={item.id} to={item.id} className={`${cell} ${item.wide ? "hidden sm:flex" : "flex"} ${current === item.id ? "bg-tint text-ink" : ""}`}>{item.label}</JumpLink>
       ))}
@@ -50,7 +51,7 @@ export function Dock() {
           <path d="M12 3a9 9 0 010 18z" fill="currentColor" />
         </svg>
       </button>}
-      <a href="#contact" className="btn ml-1 min-h-[46px]! rounded-[13px]! px-[17px]! text-base"><span className="hidden sm:inline">Work with me</span><span className="sm:hidden">Contact</span></a>
+      <a href="#contact" className="btn ml-1 min-h-[46px]! rounded-[13px]! px-[17px]! text-base"><span>Start <span className="hidden sm:inline">my </span>project</span></a>
     </nav>
   );
 }

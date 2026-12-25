@@ -1,20 +1,40 @@
 import Link from "next/link";
 import { site } from "@/data/site";
 import { Contact } from "./Contact";
+import { Wordmark } from "./DotLetters";
+import { JumpLink } from "./JumpLink";
+import { Portrait } from "./Portrait";
 
-const link = "inline-flex min-h-11 items-center hover:text-white";
+const columns: [string, string][][] = [
+  [["Work", "work"], ["Funnel", "funnel"], ["Journey", "journey"]],
+  [["Proof", "proof"], ["Blog", "/blog"], ["Competitions", "/achievements"]],
+];
+const link = "flex min-h-11 items-center hover:text-sky";
 
 export function Footer() {
   return (
     <footer className="navy overflow-hidden">
       <Contact />
-      <div className="wrap relative z-[1] flex flex-wrap items-center gap-x-5 border-t border-line pt-3 pb-[96px] text-[15px] text-mute">
-        <p className="mr-auto min-w-[13em] py-2">{site.name}, Dhaka</p>
-        <Link href="/blog" className={link}>Blog</Link>
-        <Link href="/achievements" className={link}>Competitions</Link>
-        <a href={site.linkedin} className={link}>LinkedIn</a>
-        <a href={`mailto:${site.email}`} className={link}>Email</a>
+      <div className="wrap relative border-t border-line pt-9 lg:grid lg:grid-cols-[1fr_1.15fr] lg:gap-x-10 lg:pt-14">
+        <div className="relative z-[1]">
+          <p className="text-[21px] leading-snug tracking-tight lg:text-[26px]">{site.name}<br /><span className="text-mute">{site.title}</span></p>
+          <a href="#contact" className="btn mt-5">Start my project</a>
+          <nav aria-label="Footer" className="mt-6 grid grid-cols-[repeat(3,auto)] justify-between gap-x-4 lg:mt-14 lg:justify-start lg:gap-x-16">
+            {columns.map((items, i) => (
+              <div key={i}>{items.map(([label, to]) => to.startsWith("/")
+                ? <Link key={label} href={to} className={link}>{label}</Link>
+                : <JumpLink key={label} to={to} className={link}>{label}</JumpLink>)}</div>
+            ))}
+            <div>
+              <a href={site.linkedin} className={link}>LinkedIn</a>
+              <a href={`mailto:${site.email}`} className={link}>Email</a>
+              <JumpLink className={link}>Back to top</JumpLink>
+            </div>
+          </nav>
+        </div>
+        <Portrait />
       </div>
+      <div className="wrap pb-[104px]"><Wordmark /></div>
     </footer>
   );
 }

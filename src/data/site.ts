@@ -1,21 +1,22 @@
 export const site = {
   name: "Abdullah Sayed",
+  title: "GTM Sales Consultant",
   email: "abdullah.abusayedruddro@gmail.com",
   linkedin: "https://linkedin.com/in/sayedabdullah",
   url: "https://ruddroox.github.io/abdullahsayed.portfolio/",
   description:
-    "B2B and B2C sales from Dhaka. $115,000+ closed since 2023 for companies in the US, the UK and Bangladesh.",
+    "GTM Sales Consultant in Dhaka. I find your buyers, book the calls and get the signature. $115,000+ closed since 2023.",
 };
 
-export const needs = ["a full-time sales rep", "an outbound sales rep", "someone for inbound leads", "an account manager"];
+export const needs = ["more booked meetings", "an outbound campaign", "my leads followed up", "my sales funnel set up", "a full-time sales rep"];
 export const markets = ["the US", "the UK", "Bangladesh", "several countries"];
 export const starts = ["as soon as possible", "next month", "in a few months"];
 
-export type Role = { lead: string; label: string; problem: string; answer: string; proof: string };
+export type Role = { lead: string; label: string; problem: string; answer: string; figure: string; caption: string };
 
 export const roles: Role[] = [
-  { lead: "is a", label: "B2B sales rep", problem: "Your buyers ignore cold emails.", answer: "I get them on the phone.", proof: "$115,000+ closed since 2023, from Dhaka." },
-  { lead: "is a", label: "B2C closer", problem: "Your leads say “maybe later”.", answer: "I help them say yes today.", proof: "$37,000 from 24 coaching sales in one quarter." },
-  { lead: "is an", label: "account manager", problem: "Your customers buy once.", answer: "I give them a reason to stay.", proof: "43 of 43 guests left five stars at Elevate Living Estates." },
-  { lead: "is into", label: "GTM engineering", problem: "Your tools don’t talk.", answer: "I make the follow-up run itself.", proof: "Automated email follow-up lifted booked calls by 34% at Obby." },
+  { lead: "is a", label: "GTM Sales Consultant", problem: "Your buyers ignore cold emails.", answer: "I get them on the phone.", figure: "$115,000+", caption: "closed since 2023" },
+  { lead: "is a", label: "B2C sales rep", problem: "Your leads say “maybe later”.", answer: "I help them say yes today.", figure: "$37,000", caption: "from 24 sales in 1 quarter" },
+  { lead: "is an", label: "account manager", problem: "Your customers buy once.", answer: "I give them a reason to stay.", figure: "43 of 43", caption: "guests left 5 stars" },
+  { lead: "is into", label: "GTM engineering", problem: "Your tools don’t talk.", answer: "I make the follow-up run itself.", figure: "+34%", caption: "booked calls from automated follow-up" },
 ];
