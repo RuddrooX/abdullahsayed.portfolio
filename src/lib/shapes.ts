@@ -17,10 +17,22 @@ const RAD = Math.PI / 180;
 /** The same "random" number between 0 and 1 for the same i, every time */
 const chance = (i: number, salt = 1) => { const n = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453; return n - Math.floor(n); };
 
-const fixed = (width: number, height: number, dots: Dot[]): Shape => ({
-  width, height, count: dots.length,
-  place(i, _time, _picked, spot) { Object.assign(spot, dots[i], { blue: dots[i].blue ? 1 : 0 }); },
-});
+/** Where the pointer is and where the last tap was, in the units of the shape on screen */
+export const touch = { x: -999, y: -999, tapX: -999, tapY: -999, tapTime: -9999 };
+/** 0 to 1: how close the pointer is */
+const near = (x: number, y: number, reach: number) => Math.max(0, 1 - Math.hypot(x - touch.x, y - touch.y) / reach);
+/** 0 to 1: a pop that spreads out from the last tap */
+function tapped(x: number, y: number, time: number, speed: number) {
+  const t = (time - touch.tapTime - Math.hypot(x - touch.tapX, y - touch.tapY) / speed) / 420;
+  return t > 0 && t < 1 ? Math.sin(t * Math.PI) : 0;
+}
+/** Size of something that now and then blinks off, then pops back a little too big before it settles */
+function blink(id: number, time: number, period: number) {
+  const t = (((time / period + chance(id, 11)) % 1) + 1) % 1 * period;
+  if (t < 420) return Math.max(0, 1 - t / 90);
+  const u = Math.min(1, (t - 420) / 300) - 1;
+  return 1 + 2.9 * u ** 3 + 1.9 * u ** 2;
+}
 
 /* ---------- Globe ---------- */
 
@@ -94,7 +106,7 @@ const ROAD = 170, STOPS = 8, RING = 12;
 const busShape: Shape = {
   width: 304, height: 210, count: bus.length + STOPS * RING + ROAD,
   place(i, time, _picked, spot) {
-    const swing = 0.5 - 0.5 * Math.cos(time * 0.00023), at = 0.06 + 0.88 * swing;
+    const swing = 0.5 - 0.5 * Math.cos(time * 0.0006), at = 0.06 + 0.88 * swing;
     if (i < bus.length) {
       const [x, y] = along(at), dot = bus[i];
       Object.assign(spot, dot, { x: x + dot.x, y: y + dot.y, blue: dot.blue ? 1 : 0 });
@@ -103,12 +115,13 @@ const busShape: Shape = {
     const n = i - bus.length;
     if (n < STOPS * RING) {
       const stop = Math.floor(n / RING), t = 0.04 + (stop / (STOPS - 1)) * 0.92, [x, y] = along(t), turn = (n % RING) / RING * 6.283;
-      const passed = Math.abs(at - t) < 0.05 ? 1.35 : 1;
+      const passed = 1 + 0.75 * Math.max(0, 1 - Math.abs(at - t) / 0.06) + 0.6 * near(x, y, 42) + 0.7 * tapped(x, y, time, 0.5);
       Object.assign(spot, { x: x + Math.cos(turn) * 8 * passed, y: y + Math.sin(turn) * 8 * passed, size: 1.7, light: 1, blue: 0 });
       return;
     }
     const t = (n - STOPS * RING) / (ROAD - 1), [x, y] = along(t);
-    Object.assign(spot, { x, y, size: 1.6, light: t < at ? 1 : 0.4, blue: 1 });
+    const flow = Math.max(0, Math.sin(time * 0.007 - t * 70));
+    Object.assign(spot, { x, y, size: 1.5 + 0.5 * flow, light: t < at ? 0.7 + 0.3 * flow : 0.4, blue: 1 });
   },
 };
 
@@ -117,19 +130,70 @@ const windows = [[4, 9], [5, 14], [4, 11], [6, 19], [5, 13], [5, 16], [6, 10]].r
   for (let k = 0; k < columns; k++) for (let f = 0; f < floors; f++) city.dots.push({ x: city.x + k * 7, y: 150 - f * 8, size: 2, light: 0.42, blue: true });
   return { dots: city.dots, x: city.x + columns * 7 + 6 };
 }, { dots: [], x: 6 });
-const lit = windows.dots.map((_, i) => i).sort((a, b) => chance(a, 3) - chance(b, 3)).slice(0, 47);
-lit.forEach((i) => Object.assign(windows.dots[i], { size: 3.1, light: 1, blue: false }));
+// 47 lights, each with its own few windows to move between, so exactly 47 are on at any time
+const LIGHTS = 47;
+const turns = windows.dots.map((_, i) => i).sort((a, b) => chance(a, 3) - chance(b, 3));
+const seat = new Int16Array(turns.length);
+turns.forEach((window, order) => { seat[window] = order; });
+const skyline: Shape = {
+  width: windows.x, height: 156, count: windows.dots.length,
+  place(i, time, _picked, spot) {
+    const dot = windows.dots[i], light = seat[i] % LIGHTS, rank = Math.floor(seat[i] / LIGHTS), choices = Math.ceil((turns.length - light) / LIGHTS);
+    const on = Math.floor(time / 1500 + chance(light, 5) * 9) % choices === rank, glow = Math.max(near(dot.x, dot.y, 34), tapped(dot.x, dot.y, time, 0.35));
+    spot.x = dot.x; spot.y = dot.y;
+    spot.blue = on ? 0 : 1 - glow * 0.5; spot.light = on ? 1 : 0.42 + glow * 0.58; spot.size = on ? 3.2 : 2 + glow;
+  },
+};
 
 /** 24 people, one for each sale. */
 const person = ["..###..", ".#####.", ".#####.", "..###..", ".bbbbb.", "bbbbbbb"];
-const people = Array.from({ length: 24 }, (_, i) => picture(person, 6 + (i % 6) * 47, 6 + Math.floor(i / 6) * 42, 5, 2.15)).flat();
+const body = picture(person, -15, -12.5, 5, 2.15);
+const crowd: Shape = {
+  width: 276, height: 164, count: 24 * body.length,
+  place(i, time, _picked, spot) {
+    const who = Math.floor(i / body.length), dot = body[i % body.length], x = 21 + (who % 6) * 47, y = 18.5 + Math.floor(who / 6) * 42;
+    const size = blink(who, time, 3400) + 0.3 * near(x, y, 46) + 0.45 * tapped(x, y, time, 0.4);
+    spot.x = x + dot.x * size; spot.y = y + dot.y * size;
+    spot.blue = dot.blue ? 1 : 0; spot.light = 1; spot.size = dot.size * size;
+  },
+};
 
 /** 5 houses under 43 stars, one star for each guest. */
 const house = ["......#......", ".....ooo.....", "....ooooo....", "...ooooooo...", "..ooooooooo..", ".ooooooooooo.", ".oo##ooo##oo.", ".oo##ooo##oo.", ".ooooooooooo.", ".ooooooooooo.", ".oo##oobbboo.", ".oo##oobbboo.", ".oooooobbboo."];
-const houses = [
-  ...scenes.stars.flatMap(([x, y]) => [[0, 0, 2.1], [3.6, 0, 1.3], [-3.6, 0, 1.3], [0, 3.6, 1.3], [0, -3.6, 1.3]].map(([dx, dy, size]) => ({ x: x + dx, y: y + dy, size, light: 1 }))),
-  ...[0, 1, 2, 3, 4].flatMap((i) => picture(house, 10 + i * 62, 134, 4.6, 1.75)),
-];
+const home = picture(house, 0, 134, 4.6, 1.75);
+const spark = [[0, 0, 2.1], [3.6, 0, 1.3], [-3.6, 0, 1.3], [0, 3.6, 1.3], [0, -3.6, 1.3]];
+const street: Shape = {
+  width: 320, height: 196, count: scenes.stars.length * spark.length + 5 * home.length,
+  place(i, time, _picked, spot) {
+    if (i < scenes.stars.length * spark.length) {
+      const star = Math.floor(i / spark.length), [x, y] = scenes.stars[star], [dx, dy, size] = spark[i % spark.length];
+      const scale = blink(star + 40, time, 2600) * (1 + 0.22 * Math.sin(time * 0.004 + star * 2.1)) + 0.9 * near(x, y, 38) + tapped(x, y, time, 0.45);
+      spot.x = x + dx * scale; spot.y = y + dy * scale; spot.size = size * Math.min(1.7, scale); spot.light = 1; spot.blue = 0;
+      return;
+    }
+    const n = i - scenes.stars.length * spark.length, which = Math.floor(n / home.length), dot = home[n % home.length];
+    const left = 10 + which * 62, x = left + dot.x, y = dot.y, someone = Math.max(near(left + 28, 160, 44), tapped(left + 28, 160, time, 0.45));
+    Object.assign(spot, dot, { x, y, blue: dot.blue ? 1 : 0 });
+    if (dot.blue || y < 140) return;
+    // each window has its own switch, and every light in the house comes on for a visitor
+    const room = which * 4 + (dot.x > 28 ? 1 : 0) + (y > 172 ? 2 : 0), on = someone > 0.1 || chance(Math.floor(time / 1300 + chance(room, 6)) + room * 17, 9) > 0.42;
+    spot.blue = on ? 0 : 1; spot.light = on ? 1 : 0.3; spot.size = on ? 2.3 : 1.5;
+  },
+};
+
+/* ---------- Rings behind the photo ---------- */
+
+const RINGS = 15, FIRST = 26, MORE = 8;
+const rings = Array.from({ length: RINGS }, (_, ring) => Array.from({ length: FIRST + ring * MORE }, (_, k) => ({ ring, turn: (k / (FIRST + ring * MORE)) * Math.PI * 2 }))).flat();
+const halo: Shape = {
+  width: 2, height: 2, count: rings.length,
+  place(i, time, _picked, spot) {
+    const { ring, turn } = rings[i], far = ring / (RINGS - 1), pulse = 0.5 + 0.5 * Math.sin(time * 0.0014 - ring * 0.55);
+    const angle = turn + time * 0.00004 * (ring % 2 ? 1 : -1), radius = 0.34 + far * 0.64;
+    spot.x = 1 + Math.cos(angle) * radius; spot.y = 1 + Math.sin(angle) * radius;
+    spot.blue = 1 - pulse * 0.45; spot.light = (1 - far * 0.82) * (0.62 + 0.38 * pulse); spot.size = 0.0085 * (1 - far * 0.45) * (0.85 + 0.3 * pulse);
+  },
+};
 
 /* ---------- Funnel: 5 tiers, a wide mouth and a narrow spout ---------- */
 
@@ -141,7 +205,7 @@ const wall = Array.from({ length: TIERS * ROWS }, (_, n) => {
   const across = Math.max(3, Math.round(half(y) * 2 * WIDE));
   return Array.from({ length: across }, (_, k) => ({ x: 0.5 + (k - (across - 1) / 2) / WIDE, y, tier, row }));
 }).flat();
-const LEADS = 54, OUT = 5;
+const LEADS = 46, INSIDE = 44, OUT = 5;
 const smooth = (v: number) => { const t = Math.max(0, Math.min(1, v)); return t * t * (3 - 2 * t); };
 /** Fills a dot as the reader passes it: dim, then white in its own step, then blue. at and from are in steps. */
 function fill(spot: Spot, at: number, step: number, from: number, small: number, big: number) {
@@ -152,22 +216,31 @@ function fill(spot: Spot, at: number, step: number, from: number, small: number,
 }
 /** picked is how far down the funnel the reader is, from 0 to 5 */
 const funnel: Shape = {
-  width: 1, height: 1, count: wall.length + LEADS + OUT, stretch: true, natural: 300,
+  width: 1, height: 1, count: wall.length + LEADS + INSIDE + OUT, stretch: true, natural: 300,
   place(i, time, picked, spot) {
     if (i < wall.length) {
       const dot = wall[i];
       spot.x = dot.x; spot.y = dot.y;
-      return fill(spot, picked + 0.12, dot.tier, dot.tier + dot.row * 0.11, 2.1, 3.5);
+      fill(spot, picked + 0.12, dot.tier, dot.tier + dot.row * 0.11, 2.1, 3.5);
+      const glow = Math.max(near(0.5, dot.y, 0.11), tapped(dot.x, dot.y, time, 0.0016));
+      spot.size *= 1 + 0.14 * Math.sin(time * 0.006 - dot.y * 26) * spot.light + 0.35 * glow;
+      spot.light = Math.min(1, spot.light + 0.5 * glow);
+      return;
     }
-    const n = i - wall.length, t = (chance(n, 8) + time * 0.00016 * (0.7 + chance(n, 9) * 0.6)) % 1;
-    spot.blue = 0; spot.jump = t < 0.03;
+    const n = i - wall.length, reach = Math.min(1, picked / TIERS + 0.06);
+    spot.blue = 0;
     if (n < LEADS) { // leads dropping into the mouth
-      spot.x = 0.5 + (chance(n, 6) - 0.5) * (1.08 - t * 0.14); spot.y = -0.17 + t * 0.17;
-      spot.light = Math.min(1, t * 5) * 0.8; spot.size = 2;
-    } else { // customers leaving the spout
-      const down = ((n - LEADS) / OUT + time * 0.00016) % 1;
+      const t = (chance(n, 8) + time * 0.00052 * (0.7 + chance(n, 9) * 0.6)) % 1;
+      spot.x = 0.5 + (chance(n, 6) - 0.5) * (1.08 - t * 0.14); spot.y = -0.17 + t * t * 0.17;
+      spot.light = Math.min(1, t * 5) * 0.85; spot.size = 2; spot.jump = t < 0.04;
+    } else if (n < LEADS + INSIDE) { // the ones still in, as far down as the reader has scrolled
+      const t = (chance(n, 8) + time * 0.00034 * (0.7 + chance(n, 9) * 0.6)) % 1, y = t * reach;
+      spot.x = 0.5 + (chance(n, 6) - 0.5) * 1.7 * half(y); spot.y = y;
+      spot.light = Math.min(1, t * 8, (1 - t) * 8); spot.size = 2.7; spot.jump = t < 0.03;
+    } else { // customers leaving the spout, once the funnel is full
+      const down = ((n - LEADS - INSIDE) / OUT + time * 0.0006) % 1, open = smooth((picked - 3.4) / 0.6);
       spot.x = 0.5; spot.y = 1 + down * 0.12; spot.jump = down < 0.08;
-      spot.light = (1 - down * 0.85) * Math.min(1, down * 8); spot.size = 3;
+      spot.light = open * (1 - down * 0.85) * Math.min(1, down * 8); spot.size = 3.2 * open;
     }
   },
 };
@@ -190,9 +263,10 @@ const career: Shape = {
 export const shapes = {
   globe: globeShape,
   shuttle: busShape,
-  "obito-digital": fixed(windows.x, 156, windows.dots),
-  "wellness-pro-academy": fixed(276, 164, people),
-  "elevate-living-estates": fixed(320, 196, houses),
+  "obito-digital": skyline,
+  "wellness-pro-academy": crowd,
+  "elevate-living-estates": street,
+  halo,
   funnel,
   career,
 } satisfies Record<string, Shape>;

@@ -10,7 +10,6 @@ const items = [
   { id: "work", label: "Work", wide: false },
   { id: "funnel", label: "Funnel", wide: true },
   { id: "journey", label: "Journey", wide: true },
-  { id: "proof", label: "Proof", wide: false },
 ];
 const cell = "min-h-[46px] min-w-11 items-center justify-center rounded-[13px] px-[9px] text-base font-medium hover:bg-tint hover:text-ink sm:px-3.5";
 
@@ -19,9 +18,9 @@ export function Dock() {
   const [current, setCurrent] = useState("");
 
   useEffect(() => {
-    setCurrent(path.startsWith("/blog") ? "blog" : path.startsWith("/work") ? "work" : "");
+    setCurrent(path.startsWith("/blog") ? "blog" : path.startsWith("/work") ? "work" : path.startsWith("/proof") ? "proof" : "");
     const observer = new IntersectionObserver(
-      (entries) => entries.forEach((entry) => entry.isIntersecting && setCurrent(entry.target.id)),
+      (entries) => entries.forEach(({ isIntersecting, target }) => setCurrent((now) => (isIntersecting ? target.id : now === target.id ? "" : now))),
       { rootMargin: "-40% 0px -55% 0px" },
     );
     for (const id of [...items.map((item) => item.id), "contact"]) {
@@ -44,6 +43,7 @@ export function Dock() {
       {items.map((item) => (
         <JumpLink key={item.id} to={item.id} className={`${cell} ${item.wide ? "hidden sm:flex" : "flex"} ${current === item.id ? "bg-tint text-ink" : ""}`}>{item.label}</JumpLink>
       ))}
+      <Link href="/proof" className={`${cell} flex ${current === "proof" ? "bg-tint text-ink" : ""}`}>Proof</Link>
       <Link href="/blog" className={`${cell} hidden sm:flex ${current === "blog" ? "bg-tint text-ink" : ""}`}>Blog</Link>
       {path !== "/" && <button type="button" onClick={switchTheme} aria-label="Switch between light and dark" className={`${cell} hidden min-[400px]:flex`}>
         <svg viewBox="0 0 24 24" aria-hidden="true" className="size-[19px]">

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { markets, needs, site, starts } from "@/data/site";
 import { connected, saveLead } from "@/lib/leads";
+import { onNeed } from "@/lib/need";
 
 const field = "max-w-full border-b-2 border-sky bg-transparent px-1 py-[3px] leading-[1.3] text-white placeholder:text-mute";
 
@@ -17,6 +18,7 @@ function Choice({ label, options, value, onChange, end = "" }: { end?: string; l
 
 export function Contact() {
   const [need, setNeed] = useState(needs[0]);
+  useEffect(() => onNeed(setNeed), []);
   const [company, setCompany] = useState("");
   const [market, setMarket] = useState(markets[0]);
   const [start, setStart] = useState(starts[0]);

@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { cities, globe, most, project, shapes, type Shape, type ShapeName, type Spot } from "@/lib/shapes";
+import { cities, globe, most, project, shapes, touch, type Shape, type ShapeName, type Spot } from "@/lib/shapes";
 
 const LEVELS = 10, TINTS = 6;
 /** White to blue in a few steps */
@@ -24,8 +24,9 @@ export function DotStage() {
     if (!places.length) return;
 
     const x = new Float32Array(most), y = new Float32Array(most), size = new Float32Array(most), light = new Float32Array(most);
-    const blue = new Float32Array(most), pace = Float32Array.from({ length: most }, () => 0.08 + Math.random() * 0.1);
+    const blue = new Float32Array(most), pace = Float32Array.from({ length: most }, () => 0.15 + Math.random() * 0.17);
     const spot: Spot = { x: 0, y: 0, size: 0, light: 0, blue: 0, jump: false };
+    const font = getComputedStyle(document.body).fontFamily;
     let width = 0, height = 0, request = 0, last = 0;
     let place: (typeof places)[number] | null = null, name = "", since = 0, boxLeft = 0, boxTop = 0;
     let mouse: { x: number; y: number } | null = null, tap = { x: 0, y: 0, time: -9999 };
@@ -52,7 +53,7 @@ export function DotStage() {
     };
 
     const names = (left: number, top: number, unit: number, shown: number) => {
-      c.font = `500 ${width < 500 ? 13 : 15}px "Onest Variable", Arial, sans-serif`;
+      c.font = `500 ${width < 500 ? 13 : 15}px ${font}`;
       c.lineWidth = 5;
       c.lineJoin = "round";
       cities.forEach(([text, city], i) => {
@@ -84,7 +85,7 @@ export function DotStage() {
       if (steps) {
         const outer = now.section.getBoundingClientRect(), distance = outer.height - (now.section.firstElementChild as HTMLElement).offsetHeight;
         const goal = distance > 50 ? Math.max(0, Math.min(steps, (-outer.top / distance) * steps)) : Number(now.box.dataset.picked) + 0.9;
-        held = place !== now || still.matches ? goal : held + (goal - held) * (1 - 0.62 ** step);
+        held = place !== now || still.matches ? goal : held + (goal - held) * (1 - 0.45 ** step);
       }
       if (now !== place || wanted !== name) {
         if (now !== place) [boxLeft, boxTop] = [box.left, box.top];
@@ -97,7 +98,7 @@ export function DotStage() {
       // Dots ride along with the page while it scrolls, so they never lag behind their section
       const dx = box.left - boxLeft, dy = box.top - boxTop;
       [boxLeft, boxTop] = [box.left, box.top];
-      const calm = still.matches ? 1 : Math.min(1, Math.max(0, (time - since - 300) / 500));
+      const calm = still.matches ? 1 : Math.min(1, Math.max(0, (time - since - 160) / 320));
       const clock = still.matches ? 4000 : time;
       const ring = (time - tap.time) / 750;
 
@@ -105,6 +106,12 @@ export function DotStage() {
         globe.spin *= 0.95 ** step;
         globe.turn += globe.spin * step + (globe.rest + Math.sin(time * 0.00036) * 0.5 - globe.turn) * 0.012 * step;
       }
+
+      touch.x = mouse ? (mouse.x - left) / ux : -999;
+      touch.y = mouse ? (mouse.y - top) / uy : -999;
+      touch.tapX = (tap.x - left) / ux;
+      touch.tapY = (tap.y - top) / uy;
+      touch.tapTime = tap.time;
 
       const paths = new Map<number, Path2D>();
       for (let i = 0; i < most; i++) {
@@ -126,7 +133,7 @@ export function DotStage() {
           tx += (ax / away) * push; ty += (ay / away) * push;
         }
         const goal = shown ? spot.size * grow : 0, bright = shown ? spot.light : 0;
-        const k = still.matches || spot.jump ? 1 : 1 - (1 - pace[i] - ((steps ? 0.6 : 0.34) - pace[i]) * calm) ** step;
+        const k = still.matches || spot.jump ? 1 : 1 - (1 - pace[i] - ((steps ? 0.65 : 0.5) - pace[i]) * calm) ** step;
         x[i] += dx + (tx - x[i] - dx) * k;
         y[i] += dy + (ty - y[i] - dy) * k;
         size[i] += (goal - size[i]) * Math.min(1, k * 1.3);

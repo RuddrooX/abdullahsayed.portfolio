@@ -3,11 +3,11 @@ import { site } from "@/data/site";
 import { Contact } from "./Contact";
 import { Wordmark } from "./DotLetters";
 import { JumpLink } from "./JumpLink";
-import { Portrait } from "./Portrait";
+import { Me } from "./Me";
 
 const columns: [string, string][][] = [
   [["Work", "work"], ["Funnel", "funnel"], ["Journey", "journey"]],
-  [["Proof", "proof"], ["Blog", "/blog"], ["Competitions", "/achievements"]],
+  [["Proof", "/proof"], ["Blog", "/blog"], ["Competitions", "/achievements"]],
 ];
 const link = "flex min-h-11 items-center hover:text-sky";
 
@@ -32,9 +32,9 @@ export function Footer() {
             </div>
           </nav>
         </div>
-        <Portrait />
+        <Me />
       </div>
-      <div className="wrap pb-[104px]"><Wordmark /></div>
+      <div className="wrap relative z-[1] -mt-6 pb-[104px] lg:mt-0"><Wordmark /></div>
     </footer>
   );
 }

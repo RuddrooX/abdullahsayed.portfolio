@@ -1,11 +1,13 @@
-import "@fontsource-variable/onest";
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { Dock } from "@/components/Dock";
 import { Footer } from "@/components/Footer";
 import { DotStage } from "@/components/DotStage";
 import { site } from "@/data/site";
 import "./globals.css";
+
+const onest = localFont({ src: "../../node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2", weight: "100 900", variable: "--onest", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -21,7 +23,7 @@ const savedTheme = `try{const t=localStorage.getItem("as-theme");if(t==="dark")d
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-theme="light" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={onest.variable} data-theme="light" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="font-sans antialiased">
         <script dangerouslySetInnerHTML={{ __html: savedTheme }} />
         <main>{children}</main>

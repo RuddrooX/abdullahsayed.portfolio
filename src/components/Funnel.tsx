@@ -13,7 +13,7 @@ export function Funnel() {
         <div className="wrap relative z-[1] grid w-full gap-x-20 lg:grid-cols-[1fr_1.02fr] lg:grid-rows-[auto_1fr]">
           <h2 className="title">1 person, whole funnel. <span className="lg:block">Scroll to see how I run it.</span></h2>
           <div className="mt-10 grid h-[clamp(150px,26svh,250px)] grid-cols-[1fr_92px] gap-x-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:h-[min(56svh,520px)] lg:grid-cols-[1fr_130px] lg:gap-x-7 lg:self-center">
-            <div data-shape="funnel" data-held={stages.length} data-picked={picked} role="img" aria-label="A funnel with 5 tiers. The stage you are reading is lit." />
+            <div data-shape="funnel" onClick={(event) => { const box = event.currentTarget.getBoundingClientRect(); pick(Math.max(0, Math.min(stages.length - 1, Math.floor(((event.clientY - box.top) / box.height) * stages.length)))); }} data-held={stages.length} data-picked={picked} role="img" aria-label="A funnel with 5 tiers. The stage you are reading is lit." className="cursor-pointer" />
             <div role="group" aria-label="Funnel stages" className="grid grid-rows-5">
               {stages.map((item, i) => (
                 <button key={item.name} type="button" aria-pressed={i === picked} onClick={() => pick(i)}

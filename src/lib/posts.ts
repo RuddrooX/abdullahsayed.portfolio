@@ -3,9 +3,9 @@ import { join } from "node:path";
 import { marked, type Token } from "marked";
 import type { StaticImageData } from "next/image";
 import covers from "@/data/covers.json";
-import call from "@/images/call.jpg";
-import desk from "@/images/desk.jpg";
-import office from "@/images/office.jpg";
+import call from "@/images/call.webp";
+import desk from "@/images/desk.webp";
+import office from "@/images/office.webp";
 
 export type CoverName = keyof typeof covers.pictures;
 export const stages = ["Find", "Reach", "Qualify", "Close", "Grow", "Hire"] as const;

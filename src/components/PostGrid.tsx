@@ -5,7 +5,7 @@ import { useState } from "react";
 import type { PostCard } from "@/lib/posts";
 import { Cover } from "./Cover";
 
-export function PostGrid({ posts }: { posts: PostCard[] }) {
+export function PostGrid({ posts, heading: Heading = "h3" }: { posts: PostCard[]; heading?: "h2" | "h3" }) {
   return (
     <div className="grid gap-x-6 gap-y-7 md:grid-cols-2 md:gap-y-11 lg:grid-cols-3">
       {posts.map((post) => (
@@ -13,7 +13,7 @@ export function PostGrid({ posts }: { posts: PostCard[] }) {
           <Cover name={post.cover} className="aspect-square w-full rounded-2xl md:aspect-[1.9] md:rounded-[22px]" />
           <div>
             <p className="text-[14px] text-mute md:mt-4">{post.stage}, {post.minutes} min read</p>
-            <h3 className="mt-0.5 text-lg group-hover:text-acc md:mt-1 md:text-[21px]">{post.title}</h3>
+            <Heading className="mt-0.5 text-lg leading-snug font-semibold tracking-tight group-hover:text-acc md:mt-1 md:text-[21px]">{post.title}</Heading>
             <p className="mt-1 hidden text-[16px] leading-snug text-mute min-[430px]:block">{post.summary}</p>
           </div>
         </Link>
@@ -37,7 +37,7 @@ export function PostFilter({ posts, stages }: { posts: PostCard[]; stages: reado
         ))}
       </div>
       <p role="status" className="sr-only">{shown.length} posts</p>
-      <PostGrid posts={shown} />
+      <PostGrid posts={shown} heading="h2" />
     </>
   );
 }
