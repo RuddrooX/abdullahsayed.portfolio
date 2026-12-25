@@ -115,7 +115,7 @@ body:has(.home) { background: #0a1a3a; }
 .years { position: relative; }
 .years::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 2px; background: #fff; transform-origin: left; transform: scaleX(var(--through, 0)); }
 
-/* A soft blue light around Abdullah in the competition photos */
+/* A soft blue light around Abdullah in the achievement photos */
 .me { filter: drop-shadow(0 0 5px rgb(143 178 255 / 0.75)) drop-shadow(0 0 22px rgb(31 94 255 / 0.7)); }
 
 .article { font-size: 18px; line-height: 1.7; }

@@ -54,12 +54,12 @@ export const total = "$" + proof.filter((row) => row.figure.startsWith("$")).red
 type Award = { place: string; name: string; host: string; photo?: StaticImageData; me?: StaticImageData };
 
 export const awards: Award[] = [
-  { place: "Champion", name: "MindSparks’26", host: "Business case competition at Ahsanullah University, presented by SheSTEM", photo: mindsparks, me: mindsparksMe },
-  { place: "Champion", name: "Hult Prize at EWU, 2025–26", host: "Social enterprise competition, East West University", photo: hult, me: hultMe },
-  { place: "1st runner-up", name: "BizMaster’25", host: "Business case competition by Anwar Cement Sheet", photo: bizmaster, me: bizmasterMe },
-  { place: "1st runner-up", name: "Mechnoverse’26 Bizverse", host: "Business case competition by BYD, Dubo Tech and Sustain Labs", photo: mechnoverse, me: mechnoverseMe },
-  { place: "1st runner-up", name: "NITER IPE Revel’26", host: "Business case competition by PRAN-RFL Group", photo: revel, me: revelMe },
-  { place: "2nd runner-up", name: "CaseSprint Season 2", host: "Business case competition by Dabur and Ghari Detergent", photo: casesprint, me: casesprintMe },
-  { place: "2nd runner-up", name: "Vitalizers 3.0", host: "Business case competition by Syngenta, Berger and X Ceramics", photo: vitalizers, me: vitalizersMe },
-  { place: "Global top 10", name: "Indian Case Challenge 2022", host: "Case competition by IIT Kharagpur" },
+  { place: "Champion", name: "MindSparks’26", host: "Business case at Ahsanullah University, presented by SheSTEM", photo: mindsparks, me: mindsparksMe },
+  { place: "Champion", name: "Hult Prize at EWU, 2025–26", host: "Start-up idea for social good, East West University", photo: hult, me: hultMe },
+  { place: "1st runner-up", name: "BizMaster’25", host: "Business case by Anwar Cement Sheet", photo: bizmaster, me: bizmasterMe },
+  { place: "1st runner-up", name: "Mechnoverse’26 Bizverse", host: "Business case by BYD, Dubo Tech and Sustain Labs", photo: mechnoverse, me: mechnoverseMe },
+  { place: "1st runner-up", name: "NITER IPE Revel’26", host: "Business case by PRAN-RFL Group", photo: revel, me: revelMe },
+  { place: "2nd runner-up", name: "CaseSprint Season 2", host: "Business case by Dabur and Ghari Detergent", photo: casesprint, me: casesprintMe },
+  { place: "2nd runner-up", name: "Vitalizers 3.0", host: "Business case by Syngenta, Berger and X Ceramics", photo: vitalizers, me: vitalizersMe },
+  { place: "Global top 10", name: "Indian Case Challenge 2022", host: "Business case by IIT Kharagpur" },
 ];

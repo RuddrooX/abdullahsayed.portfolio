@@ -3,7 +3,7 @@
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-/** A competition photo in grey with Abdullah in colour. Pressing it shows the original photo. */
+/** An achievement photo in grey with Abdullah in colour. Pressing it shows the original photo. */
 export function WinPhoto({ photo, me, alt }: { photo: StaticImageData; me: StaticImageData; alt: string }) {
   const ref = useRef<HTMLButtonElement>(null);
   const [seen, setSeen] = useState(false);
