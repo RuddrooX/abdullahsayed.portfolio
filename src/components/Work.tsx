@@ -9,7 +9,7 @@ import { Tabs } from "./Tabs";
 
 type Item = {
   slug: string; industry: string; company: string; logo: StaticImageData; problem: string; answer: string;
-  plan: { title: string; text: string }[]; figure: string; caption: string; need: string;
+  plan: { title: string; text: string }[]; figure: string; caption: string; need: string; who: string;
 };
 
 /** Grey until it is pressed or pointed at. */
@@ -48,7 +48,7 @@ export function Work({ cases }: { cases: Item[] }) {
               <GreyLogo logo={item.logo} company={item.company} />
               <p className="text-[15px] leading-snug text-mute lg:text-[17px]"><b className="font-medium text-white">{item.figure}</b> {item.caption} <Link href={`/work/${item.slug}`} className="whitespace-nowrap text-white underline decoration-line decoration-2 underline-offset-4 hover:decoration-white">See how<span className="sr-only"> at {item.company}</span></Link></p>
             </div>
-            <a href="#contact" onClick={() => askFor(item.need)} className="btn mt-5 lg:mt-[min(28px,3svh)]">Start my project</a>
+            <a href="#contact" onClick={() => askFor(item)} className="btn mt-5 lg:mt-[min(28px,3svh)]">Start my project</a>
           </div>
         ) }))} />
       </div>

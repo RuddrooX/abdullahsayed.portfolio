@@ -104,6 +104,14 @@ body:has(.home) { background: #0a1a3a; }
 @supports (animation-timeline: scroll()) { .read-bar { animation: read linear both; animation-timeline: scroll(); } }
 @keyframes read { to { transform: scaleX(1); } }
 
+/* A choice inside the contact sentence, only as wide as its words */
+.choice {
+  appearance: none; field-sizing: content; max-width: 100%; cursor: pointer; padding: 0 1.15em 0 0.2em; line-height: 1.35; color: #fff;
+  border-bottom: 2px solid var(--color-sky); transition: border-color 0.15s, background-color 0.15s;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%238fb2ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 0.25em center / 0.6em no-repeat;
+  &:hover { border-color: #fff; background-color: var(--tint); }
+}
+
 /* City names on the globe. The dot sits exactly on the city. */
 .city { position: absolute; top: 0; left: 0; padding-inline: 11px; margin-top: -21px; opacity: 0; color: #fff; font-size: 13px; font-weight: 500; line-height: 20px; white-space: nowrap; text-shadow: 0 0 3px #0a1a3a, 0 0 3px #0a1a3a, 0 0 5px #0a1a3a; }
 .city::before { content: ""; position: absolute; left: -4px; top: 17px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-sky); }

@@ -8,9 +8,19 @@ export const site = {
     "GTM Sales Consultant in Dhaka. I find your buyers, book the calls and get the signature. $115,000+ closed since 2023.",
 };
 
-/** Problems in the visitor's own words. Each one is also the first line of their message. */
-export const needs = ["I don’t have enough leads", "My leads go quiet", "My calls don’t turn into sales", "I reply too slowly", "I do all the selling myself", "I want to hire a sales rep"];
+/** The choices in the contact sentence: "I’m [who] and [need]." */
+export const people = ["a founder", "a coach", "a brand owner", "an agency owner", "with an organisation"];
+/** Each problem, what Abdullah does first, and where it worked before */
+export const needs: { need: string; first: string; proof: string }[] = [
+  { need: "I need more leads", first: "I’ll find who’s ready to buy, then call them.", proof: "47 qualified leads a month at Obito Digital" },
+  { need: "my leads go quiet", first: "I’ll set up follow-up that runs itself.", proof: "34% more booked calls at Obby" },
+  { need: "my calls don’t close", first: "I’ll find where buyers say no, then fix it.", proof: "24 sales in 1 quarter at Wellness Pro Academy" },
+  { need: "I reply too slowly", first: "I’ll answer your enquiries while they still want to buy.", proof: "43 of 43 guests left 5 stars at Elevate" },
+  { need: "I do all the selling", first: "I’ll take over the calls, so you can run the business.", proof: "110+ calls a day at Shuttle" },
+  { need: "I’m hiring for sales", first: "Good timing. I’m open to full-time roles, remote or in Dhaka.", proof: "$115,500 closed since 2023" },
+];
 export const markets = ["the US", "the UK", "Bangladesh"];
+export const starts = ["as soon as possible", "next month", "in a few months"];
 
 export type Role = { lead: string; label: string; problem: string; answer: string; figure: string; caption: string };
 

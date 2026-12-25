@@ -10,7 +10,7 @@ import wellness from "@/images/logo-wellness.webp";
 export type Case = {
   slug: string; industry: string; about: string; company: string; logo: StaticImageData; photo?: StaticImageData; scene: ReactNode;
   /** The visitor's problem, what changes, and how. Then the number that proves it. */
-  problem: string; answer: string; plan: { title: string; text: string }[]; need: string; figure: string; caption: string;
+  problem: string; answer: string; plan: { title: string; text: string }[]; need: string; who: string; figure: string; caption: string;
   text: string; type: string;
   headline: string; role: string; dates: string; place: string;
   numbers: { figure: string; caption: string }[];
@@ -21,7 +21,7 @@ export type Case = {
 export const cases: Case[] = [
   {
     slug: "obito-digital", industry: "Marketing", about: "Marketing retainers, Buffalo, NY", company: "Obito Digital", logo: obito, scene: <Skyline />,
-    problem: "Your work is good.", answer: "Your calendar should be full.", need: "I don’t have enough leads",
+    problem: "Your work is good.", answer: "Your calendar should be full.", need: "I need more leads", who: "an agency owner",
     plan: [{ title: "Find", text: "businesses ready to buy." }, { title: "Call", text: "them before a competitor does." }, { title: "Book", text: "only the ones who fit." }],
     figure: "$56,000", caption: "in retainers that began as cold calls.",
     text: "Cold called US businesses, booked the discovery meetings, and signed Fetch Wireless and Peckman Law.", type: "B2B, outbound",
@@ -36,7 +36,7 @@ export const cases: Case[] = [
   },
   {
     slug: "wellness-pro-academy", industry: "Coaching", about: "Online coaching programs, Wyoming", company: "Wellness Pro Academy", logo: wellness, scene: <VideoCall />,
-    problem: "They love your content.", answer: "Now help them buy.", need: "My leads go quiet",
+    problem: "They love your content.", answer: "Now help them buy.", need: "my leads go quiet", who: "a coach",
     plan: [{ title: "Sort", text: "your audience by who is ready." }, { title: "Ask", text: "what is stopping them." }, { title: "Close", text: "without pressure or discounts." }],
     figure: "$37,000", caption: "from 24 sales in 1 quarter.",
     text: "Sold to individual buyers while supervising eight people on a 161,000-lead list.", type: "B2C, inbound",
@@ -51,7 +51,7 @@ export const cases: Case[] = [
   },
   {
     slug: "elevate-living-estates", industry: "Property", about: "Short-stay rentals, UK", company: "Elevate Living Estates", logo: elevate, scene: <Houses />,
-    problem: "Slow replies lose guests.", answer: "I answer every one.", need: "I reply too slowly",
+    problem: "Slow replies lose guests.", answer: "I answer every one.", need: "I reply too slowly", who: "a founder",
     plan: [{ title: "Answer", text: "every enquiry and every call." }, { title: "Offer", text: "the extra they’ll really use." }, { title: "Stay", text: "with them until checkout." }],
     figure: "43 of 43 guests", caption: "left 5 stars. Early check-ins up 30%.",
     text: "Handled bookings, guest calls and upsells for five UK Airbnb homes at £1,300 a day.", type: "B2C, inbound",
@@ -66,7 +66,7 @@ export const cases: Case[] = [
   },
   {
     slug: "shuttle", industry: "Transport", about: "Employee transport, Dhaka", company: "Shuttle", logo: shuttle, photo: desk, scene: <BusRoute />,
-    problem: "HR needs you.", answer: "They just haven’t met you.", need: "I don’t have enough leads",
+    problem: "HR needs you.", answer: "They just haven’t met you.", need: "I need more leads", who: "with an organisation",
     plan: [{ title: "Find", text: "who decides at each company." }, { title: "Call", text: "until I reach them." }, { title: "Win", text: "the account, not just a meeting." }],
     figure: "8 new routes", caption: "at $1,000+ each, opened by winning DHL and Commure.",
     text: "Found the decision-makers on LinkedIn, then made more than 110 calls a day until the right people said yes.", type: "B2B, outbound",

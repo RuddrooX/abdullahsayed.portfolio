@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <div className="home navy">
       <Hero />
-      <Work cases={cases.map(({ slug, industry, company, logo, problem, answer, plan, need, figure, caption }) => ({ slug, industry, company, logo, problem, answer, plan, need, figure, caption }))} />
+      <Work cases={cases.map(({ slug, industry, company, logo, problem, answer, plan, need, who, figure, caption }) => ({ slug, industry, company, logo, problem, answer, plan, need, who, figure, caption }))} />
       <Funnel />
       <Journey />
     </div>
