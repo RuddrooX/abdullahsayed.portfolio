@@ -10,7 +10,7 @@ const recognised = new Set([13, 41, 56, 63, 71, 78, 84, 89]);
 export default function Achievements() {
   return (
     <article>
-      <PageHeader back="/#journey" title="90+ case competitions. More than 80 without a prize. I kept entering."
+      <PageHeader back="journey" title="90+ case competitions. More than 80 without a prize. I kept entering."
         text="Since 2021, alongside work and my degree, I’ve built the case, faced the judges, heard no, and signed up for the next one. It is the same muscle you need on call 109 of the day.">
         <figure>
           <svg viewBox="0 0 300 120" role="img" aria-label="90 dots, one for each competition, with 8 lit for the ones that earned recognition" className="go block w-full" style={{ "--n": 55 } as CSSProperties}>

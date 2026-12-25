@@ -23,7 +23,7 @@ export default async function PostPage({ params }: Props) {
   const post = posts[index], next = posts[(index + 1) % posts.length];
   return (
     <article>
-      <PageHeader narrow back="/#blog" title={post.title} text="By Abdullah Sayed, December 2026" />
+      <PageHeader narrow back="blog" title={post.title} text="By Abdullah Sayed, December 2026" />
       <div className="article wrap max-w-[768px]! pb-[clamp(70px,8vw,110px)]">
         <Image src={post.image} alt={post.alt} className="mt-9 mb-2.5 aspect-[1.9] w-full rounded-[22px] object-cover object-[50%_38%]" />
         {post.body}

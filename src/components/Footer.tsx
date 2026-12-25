@@ -2,11 +2,12 @@ import Link from "next/link";
 import { site } from "@/data/site";
 import { Contact } from "./Contact";
 import { Wordmark } from "./DotLetters";
+import { JumpLink } from "./JumpLink";
 import { Portrait } from "./Portrait";
 
 const columns = [
-  [["Work", "/#work"], ["Funnel", "/#funnel"], ["Journey", "/#journey"]],
-  [["Competitions", "/achievements"], ["Blog", "/#blog"], ["Back to top", "/"]],
+  [["Work", "work"], ["Funnel", "funnel"], ["Journey", "journey"]],
+  [["Competitions", "/achievements"], ["Blog", "blog"], ["Back to top", ""]],
 ];
 const link = "flex min-h-11 items-center hover:text-sky max-[360px]:text-[15px]";
 
@@ -21,7 +22,9 @@ export function Footer() {
             <a href="#contact" className="btn mt-5">Work with me</a>
           </div>
           {columns.map((items, i) => (
-            <div key={i}>{items.map(([label, href]) => <Link key={label} href={href} className={link}>{label}</Link>)}</div>
+            <div key={i}>{items.map(([label, to]) => to.startsWith("/")
+              ? <Link key={label} href={to} className={link}>{label}</Link>
+              : <JumpLink key={label} to={to} className={link}>{label}</JumpLink>)}</div>
           ))}
           <div>
             <a href={site.linkedin} className={link}>LinkedIn</a>

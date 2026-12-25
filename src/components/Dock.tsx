@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "./DotLetters";
+import { JumpLink } from "./JumpLink";
 
 const items = [
   { id: "work", label: "Work", wide: false },
@@ -39,9 +39,9 @@ export function Dock() {
 
   return (
     <nav aria-label="Main" className="fixed bottom-[max(14px,env(safe-area-inset-bottom))] left-1/2 z-20 flex w-max -translate-x-1/2 items-center gap-0.5 rounded-[19px] border border-line bg-card p-1.5 whitespace-nowrap text-mute shadow-[0_10px_30px_rgb(10_26_58/.2)]">
-      <Link href="/" aria-label="Home" className={`${cell} hidden text-ink min-[361px]:flex`}><Logo size="size-5" /></Link>
+      <JumpLink aria-label="Home" className={`${cell} hidden text-ink min-[361px]:flex`}><Logo size="size-5" /></JumpLink>
       {items.map((item) => (
-        <Link key={item.id} href={`/#${item.id}`} className={`${cell} ${item.wide ? "hidden sm:flex" : "flex"} ${current === item.id ? "bg-tint text-ink" : ""}`}>{item.label}</Link>
+        <JumpLink key={item.id} to={item.id} className={`${cell} ${item.wide ? "hidden sm:flex" : "flex"} ${current === item.id ? "bg-tint text-ink" : ""}`}>{item.label}</JumpLink>
       ))}
       <button type="button" onClick={switchTheme} aria-label="Switch between light and dark" className={`${cell} flex`}>
         <svg viewBox="0 0 24 24" aria-hidden="true" className="size-[19px]">
