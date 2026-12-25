@@ -14,7 +14,7 @@ export const stages: Stage[] = [
     name: "Find", title: "Build the target list",
     text: "I pick companies that fit, watch for a reason to buy now, such as new hiring, and find who decides.",
     done: "every name has a reason to call this week.",
-    figure: "800", caption: "garment companies on 1 list",
+    figure: "161,000", caption: "leads at Wellness Pro Academy",
     tools: [{ name: "Sales Navigator", job: "Decision-makers" }, { name: "Wellfound", job: "Buying signals" }, { name: "Apollo.io", job: "Contact data" }],
   },
   {

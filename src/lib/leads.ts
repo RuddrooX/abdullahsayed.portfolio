@@ -1,8 +1,6 @@
 export type Lead = {
   need: string;
-  company: string | null;
-  market: string;
-  start_when: string;
+  market: string | null;
   email: string;
 };
 

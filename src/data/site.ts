@@ -8,9 +8,9 @@ export const site = {
     "GTM Sales Consultant in Dhaka. I find your buyers, book the calls and get the signature. $115,000+ closed since 2023.",
 };
 
-export const needs = ["more booked meetings", "an outbound campaign", "my leads followed up", "my enquiries answered", "my sales funnel set up", "a full-time sales rep"];
-export const markets = ["the US", "the UK", "Bangladesh", "several countries"];
-export const starts = ["as soon as possible", "next month", "in a few months"];
+/** Problems in the visitor's own words. Each one is also the first line of their message. */
+export const needs = ["I don’t have enough leads", "My leads go quiet", "My calls don’t turn into sales", "I reply too slowly", "I do all the selling myself", "I want to hire a sales rep"];
+export const markets = ["the US", "the UK", "Bangladesh"];
 
 export type Role = { lead: string; label: string; problem: string; answer: string; figure: string; caption: string };
 

@@ -9,30 +9,26 @@ import json
 import os
 import urllib.request
 
-NEED = {"a full-time sales rep": 40, "an outbound campaign": 35, "more booked meetings": 35,
-        "my sales funnel set up": 30, "my leads followed up": 30,
-        "my enquiries answered": 30}
-START = {"as soon as possible": 30, "next month": 20, "in a few months": 5}
-MARKET = {"the US": 15, "the UK": 15, "several countries": 15, "Bangladesh": 10}
+NEED = {"I want to hire a sales rep": 55, "I don’t have enough leads": 50, "I do all the selling myself": 50,
+        "My calls don’t turn into sales": 45, "My leads go quiet": 45, "I reply too slowly": 40}
+MARKET = {"the US": 20, "the UK": 20}
 FREE_MAIL = {"gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "icloud.com"}
 
 
 def score(lead):
-    """More points for a clear need, a near start date and a real company."""
+    """More points for a clear problem, a market and a work address."""
     points = NEED.get(lead["need"], 10)
-    points += START.get(lead["start_when"], 5)
-    points += MARKET.get(lead["market"], 5)
-    if lead.get("company"):
-        points += 5
+    if lead.get("market"):
+        points += MARKET.get(lead["market"], 15)
     if lead["email"].rsplit("@", 1)[-1].lower() not in FREE_MAIL:
-        points += 10  # a work address
+        points += 25  # a work address
     return min(points, 100)
 
 
 def priority(points):
-    if points >= 80:
+    if points >= 85:
         return "call first"
-    return "this week" if points >= 55 else "later"
+    return "this week" if points >= 60 else "later"
 
 
 def api(method, path, body=None):
@@ -50,7 +46,7 @@ def api(method, path, body=None):
 
 
 def main():
-    leads = api("GET", "leads?score=is.null&select=id,need,company,market,start_when,email")
+    leads = api("GET", "leads?score=is.null&select=id,need,market,email")
     for lead in leads:
         points = score(lead)
         api("PATCH", f"leads?id=eq.{lead['id']}",
