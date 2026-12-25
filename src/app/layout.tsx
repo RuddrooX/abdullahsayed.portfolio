@@ -1,10 +1,10 @@
 import "@fontsource-variable/onest";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { ClickBurst } from "@/components/ClickBurst";
 import { Dock } from "@/components/Dock";
 import { Footer } from "@/components/Footer";
 import { Song } from "@/components/Song";
+import { TapRipple } from "@/components/TapRipple";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Footer />
         <Dock />
         <Song />
-        <ClickBurst />
+        <TapRipple />
       </body>
     </html>
   );

@@ -2,19 +2,20 @@ import { BlogList } from "@/components/BlogList";
 import { Funnel } from "@/components/Funnel";
 import { Hero } from "@/components/Hero";
 import { Journey } from "@/components/Journey";
-import { Road } from "@/components/Road";
+import { Signal } from "@/components/Signal";
 import { Work } from "@/components/Work";
+import { cases } from "@/data/cases";
 
 export default function Home() {
   return (
     <div className="pb-[clamp(76px,8.5vw,124px)]">
       <Hero />
-      <Work />
-      <Road />
+      <Work cases={cases} />
+      <Signal />
       <Funnel />
-      <Road />
+      <Signal />
       <Journey />
-      <Road />
+      <Signal />
       <BlogList />
     </div>
   );

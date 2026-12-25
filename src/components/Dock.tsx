@@ -18,7 +18,7 @@ export function Dock() {
   const [current, setCurrent] = useState("");
 
   useEffect(() => {
-    setCurrent("");
+    setCurrent(path.startsWith("/blog") ? "blog" : path.startsWith("/work") ? "work" : "");
     const observer = new IntersectionObserver(
       (entries) => entries.forEach((entry) => entry.isIntersecting && setCurrent(entry.target.id)),
       { rootMargin: "-40% 0px -55% 0px" },

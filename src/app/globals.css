@@ -98,19 +98,20 @@
   .lead-dot { left: 10px; top: 4px; transform: translateY(calc(var(--q, 0) * var(--len, 0px))); }
 }
 
-/* Road between sections: dots turn blue behind the car */
-.road { --car: calc(var(--q, 0) * (100% - 84px)); position: relative; height: 48px; }
-.road::before, .road::after { content: ""; position: absolute; inset: auto 0 0; height: 6px; background: radial-gradient(circle, var(--line) 2.5px, transparent 3px) 0 0 / 14px 6px; }
-.road::after { background-image: radial-gradient(circle, var(--acc) 2.5px, transparent 3px); clip-path: inset(0 calc(100% - var(--car) - 42px) 0 0); }
-.car { position: absolute; left: var(--car); bottom: 6px; width: 84px; transform: scaleX(var(--face, 1)); transition: transform 0.25s; }
-.wheel { transform: rotate(var(--spin, 0rad)); }
+/* How far down a post the reader is */
+.read-bar { position: fixed; z-index: 15; inset: 0 0 auto; height: 4px; background: var(--color-sky); transform-origin: left; transform: scaleX(0); }
+@supports (animation-timeline: scroll()) { .read-bar { animation: read linear both; animation-timeline: scroll(); } }
+@keyframes read { to { transform: scaleX(1); } }
 
 .bar { transform-origin: bottom; animation: bar 0.9s ease-in-out infinite alternate; }
 @keyframes bar { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
 
 .article { font-size: 18px; line-height: 1.7; }
 .article h2 { font-size: 26px; margin-top: 40px; }
-.article p, .article ol { margin-top: 14px; }
+.article p, .article ol, .article ul { margin-top: 14px; }
+.article strong { font-weight: 600; }
+.article ul { list-style: disc; padding-left: 1.2em; }
+.article a:not(.btn) { text-decoration: underline; text-underline-offset: 4px; }
 .article ol { list-style: decimal; padding-left: 1.3em; }
 .article li + li { margin-top: 10px; }
 

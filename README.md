@@ -12,6 +12,7 @@ A portfolio with a small lead pipeline behind the contact form.
 | --- | --- |
 | Site | Next.js, React and TypeScript, exported as static files |
 | Styling | Tailwind CSS |
+| Blog | Markdown files, turned into React components when the site is built |
 | Animations | Canvas and SVG, no animation library |
 | Leads | PostgreSQL on Supabase, saved through its REST API |
 | Lead scoring | Python, run daily by GitHub Actions |
@@ -29,9 +30,32 @@ Until Supabase is connected, the form opens the visitor's email app instead.
 ## Where things are
 
 - `src/data`: all text, results and numbers. Edit these to change the content.
+- `content/blog`: one Markdown file for each post.
 - `src/components`: one file for each part of the page.
 - `src/lib`: the canvas runner, the dot alphabet and the lead form request.
 - `supabase/leads.sql`: the leads table and its security rules.
+
+## Add a blog post
+
+Add a file to `content/blog` with the next number, like `13-my-post.md`. The highest number shows first.
+
+```
+---
+title: The title of the post
+summary: One sentence that makes people want to read it.
+stage: Reach
+cover: phone
+ask: The question above the contact button.
+---
+
+First paragraph.
+
+## First heading
+
+> A line readers can copy.
+```
+
+`stage` is Find, Reach, Qualify, Close, Grow or Hire. `cover` is one of the names in `src/data/covers.json`.
 
 ## Run it
 
