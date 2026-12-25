@@ -3,8 +3,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Dock } from "@/components/Dock";
 import { Footer } from "@/components/Footer";
-import { Song } from "@/components/Song";
-import { TapRipple } from "@/components/TapRipple";
+import { DotStage } from "@/components/DotStage";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -28,8 +27,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main>{children}</main>
         <Footer />
         <Dock />
-        <Song />
-        <TapRipple />
+        <DotStage />
       </body>
     </html>
   );

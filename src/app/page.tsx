@@ -1,22 +1,16 @@
-import { BlogList } from "@/components/BlogList";
 import { Funnel } from "@/components/Funnel";
 import { Hero } from "@/components/Hero";
 import { Journey } from "@/components/Journey";
-import { Signal } from "@/components/Signal";
 import { Work } from "@/components/Work";
 import { cases } from "@/data/cases";
 
 export default function Home() {
   return (
-    <div className="pb-[clamp(76px,8.5vw,124px)]">
+    <div className="home navy">
       <Hero />
-      <Work cases={cases} />
-      <Signal />
+      <Work cases={cases.map(({ slug, short, company, figure, caption, result, steps }) => ({ slug, short, company, figure, caption, result, steps }))} />
       <Funnel />
-      <Signal />
       <Journey />
-      <Signal />
-      <BlogList />
     </div>
   );
 }

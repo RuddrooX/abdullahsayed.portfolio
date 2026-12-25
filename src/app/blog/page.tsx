@@ -10,7 +10,7 @@ export const metadata: Metadata = { title, description, openGraph: { title, desc
 export default function Blog() {
   return (
     <div>
-      <PageHeader back="blog" title={title} text={description} />
+      <PageHeader back="" title={title} text={description} />
       <div className="wrap pt-9 pb-[clamp(70px,8vw,110px)]"><PostFilter posts={posts.map(card)} stages={stages} /></div>
     </div>
   );

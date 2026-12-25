@@ -1,55 +1,40 @@
 "use client";
 
-import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import type { Case } from "@/data/cases";
-import { SceneFrame } from "./SceneFrame";
+import { Tabs } from "./Tabs";
 
-function CompanyLogo({ company, logo }: { company: string; logo: StaticImageData }) {
-  const [inColour, setInColour] = useState(false);
-  return (
-    <button type="button" aria-pressed={inColour} aria-label={`Show the ${company} logo in colour`} onClick={() => setInColour(!inColour)}
-      className="group grid h-11 w-[92px] flex-none place-items-center justify-items-end rounded-[10px] p-1 dark:justify-items-center dark:bg-white">
-      <Image src={logo} alt={`${company} logo`} className={`max-h-9 w-auto max-w-full mix-blend-multiply transition-opacity ${inColour ? "" : "opacity-60 grayscale group-hover:opacity-100 group-hover:grayscale-0"}`} />
-    </button>
-  );
-}
+type Item = { slug: string; short: string; company: string; figure: string; caption: string; result: string; steps: { title: string; text: string }[] };
 
-function CaseCard({ item }: { item: Case }) {
+export function Work({ cases }: { cases: Item[] }) {
+  const [picked, setPicked] = useState(0);
+  const item = cases[picked];
   return (
-    <article className={`relative w-[min(310px,82vw)] flex-none snap-start lg:w-auto ${item.photo ? "lg:col-span-3" : ""}`}>
-      <div className={`mb-3.5 h-[318px] overflow-hidden rounded-[22px] bg-navy text-white lg:h-auto ${item.photo ? "lg:grid lg:grid-cols-[1.35fr_1fr]" : ""}`}>
-        {item.photo && (
-          <div className="relative hidden lg:block">
-            <Image src={item.photo} alt="Abdullah’s desk with a calling dashboard on the monitor" fill className="object-cover object-[60%_35%]" />
-          </div>
-        )}
-        <SceneFrame className="flex h-full flex-col justify-between pt-6">
-          <p className="px-6 pb-3 leading-snug text-[#c5d4f2]">
-            <b className="block text-[clamp(40px,4.2vw,54px)] leading-[1.1] font-medium tracking-tighter text-white">{item.figure}</b>
-            {item.caption}
+    <section id="work" className="screen">
+      <div className="wrap relative z-[1] grid w-full gap-x-14 lg:grid-cols-[1.02fr_1fr] lg:grid-rows-[auto_auto_1fr]">
+        <h2 className="title">4 companies. <span className="lg:block">What I did, step by step.</span></h2>
+        <div className="mt-4 lg:mt-9"><Tabs label="Companies" names={cases.map((c) => c.short)} picked={picked} onPick={setPicked} panel="case" /></div>
+        <div className="mt-4 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mt-0 lg:self-center">
+          <div data-shape={item.slug} className="h-[clamp(140px,20svh,230px)] lg:h-[min(46svh,430px)]" />
+          <p key={item.slug} className="rise mt-3 flex items-baseline gap-3 lg:mt-7 lg:justify-center">
+            <b className="text-[clamp(40px,5vw,68px)] leading-none font-medium tracking-tighter whitespace-nowrap">{item.figure}</b>
+            <span className="text-mute">{item.caption}</span>
           </p>
-          {item.scene}
-        </SceneFrame>
-      </div>
-      <div className="flex min-h-[46px] items-center justify-between gap-3.5">
-        <h3>{item.company}</h3>
-        <CompanyLogo company={item.company} logo={item.logo} />
-      </div>
-      <p className="mt-0.5 mb-1.5 text-[19px] leading-snug font-medium tracking-tight">{item.result}</p>
-      <p className="max-w-[38em] text-mute">{item.text}</p>
-      <p className="mt-1"><Link href={`/work/${item.slug}`} className="inline-flex min-h-11 items-center font-medium text-acc underline decoration-line decoration-2 underline-offset-[6px] hover:decoration-current">See how<span className="sr-only"> it happened at {item.company}</span></Link></p>
-    </article>
-  );
-}
-
-export function Work({ cases }: { cases: Case[] }) {
-  return (
-    <section id="work" className="wrap band">
-      <h2 className="title">What happened after I called. <span>Every lit window, face and star is a real lead, sale or guest.</span></h2>
-      <div tabIndex={0} role="region" aria-label="Client results" className="no-bar -mx-6 mt-10 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-x-6 lg:gap-y-12 lg:overflow-visible lg:px-0">
-        {cases.map((item) => <CaseCard key={item.company} item={item} />)}
+        </div>
+        <div id="case" role="tabpanel" aria-label={item.company} key={item.company} className="rise mt-3 min-h-[292px] lg:mt-8 lg:min-h-[285px]">
+          <h3 className="text-[clamp(21px,2vw,26px)] font-medium">{item.result}</h3>
+          <ol className="mt-2.5 grid gap-2.5 lg:mt-5 lg:gap-4">
+            {item.steps.map((step) => (
+              <li key={step.title} className="grid grid-cols-[58px_1fr] gap-x-3 text-base leading-normal lg:grid-cols-[110px_1fr] lg:text-[17px]">
+                <b className="font-medium text-sky">{step.title}</b>
+                <span className="text-mute">{step.text}</span>
+              </li>
+            ))}
+          </ol>
+          <Link href={`/work/${item.slug}`} className="mt-1 inline-flex min-h-11 items-center font-medium underline decoration-line decoration-2 underline-offset-[6px] hover:decoration-white lg:mt-5">
+            Full story<span className="sr-only"> of {item.company}</span>
+          </Link>
+        </div>
       </div>
     </section>
   );

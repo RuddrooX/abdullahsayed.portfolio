@@ -29,7 +29,7 @@ export default async function PostPage({ params }: Props) {
     <>
       <div className="read-bar" aria-hidden="true" />
       <article>
-        <PageHeader narrow back="blog" title={post.title} text={`By Abdullah Sayed. ${post.stage}, ${post.minutes} min read`} />
+        <PageHeader narrow back="/blog" title={post.title} text={`By Abdullah Sayed. ${post.stage}, ${post.minutes} min read`} />
         <div className="article wrap max-w-[768px]!">
           {post.photo
             ? <Image src={post.photo.src} alt={post.photo.alt} className="mt-9 mb-2.5 aspect-[1.9] w-full rounded-[22px] object-cover object-[50%_38%]" />

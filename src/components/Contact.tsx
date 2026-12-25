@@ -54,10 +54,12 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="wrap band">
-      <h2 className="title">Ready to hear from more customers? <span>Finish the sentence and send it to me.</span></h2>
-      <form noValidate onSubmit={send} className="mt-[34px] rounded-[26px] bg-card p-[clamp(26px,4.4vw,56px)]">
-        <p className="text-[clamp(22px,2.7vw,32px)] leading-[1.85] font-medium tracking-[-.025em]">
+    <section id="contact" className="screen">
+      <div className="wrap relative z-[1] grid w-full items-end gap-x-12 gap-y-3 lg:grid-cols-[1.35fr_1fr]">
+      <div>
+      <h2 className="title">Ready to hear from more customers? <span>Finish the sentence.</span></h2>
+      <form noValidate onSubmit={send} className="mt-5 lg:mt-10">
+        <p className="text-[clamp(21px,2.2vw,29px)] leading-[1.8] font-medium tracking-[-.025em]">
           Hi Abdullah, I need <Choice label="What do you need?" options={needs} value={need} onChange={setNeed} /> for{" "}
           <input aria-label="Your company" placeholder="company name" maxLength={120} value={company} onChange={(e) => setCompany(e.target.value)} className={`${field} w-[9.5em]`} />. We sell to customers in{" "}
           <Choice label="Your market" options={markets} value={market} onChange={setMarket} />, and I’d like to start{" "}
@@ -65,13 +67,16 @@ export function Contact() {
           <input type="email" autoComplete="email" aria-label="Your email address" placeholder="your email" maxLength={200} value={email} onChange={(e) => setEmail(e.target.value)} className={`${field} w-[9.5em]`} />.
         </p>
         <input value={trap} onChange={(e) => setTrap(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] size-px" />
-        <div className="mt-[30px] mb-3.5 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <div className="mt-6 mb-3 flex flex-wrap items-center gap-x-3 gap-y-3">
           {connected && <button type="submit" disabled={sending} className="btn disabled:opacity-60">Send</button>}
           <a href={mailto} className={connected ? "btn-line" : "btn"}>Open in email</a>
-          <button type="button" onClick={copy} className="btn-line">Copy message</button>
+          <button type="button" onClick={copy} className="btn-line">Copy it</button>
         </div>
         <p role="status" className="text-[15px] text-mute">{status}</p>
       </form>
+      </div>
+      <div data-shape="portrait" role="img" aria-label="Portrait of Abdullah Sayed, arms crossed, made of dots" className="mx-auto h-[min(40svh,340px)] w-full lg:h-[min(76svh,680px)]" />
+      </div>
     </section>
   );
 }

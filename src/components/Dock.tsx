@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Logo } from "./DotLetters";
 import { JumpLink } from "./JumpLink";
@@ -9,7 +10,6 @@ const items = [
   { id: "work", label: "Work", wide: false },
   { id: "funnel", label: "Funnel", wide: true },
   { id: "journey", label: "Journey", wide: false },
-  { id: "blog", label: "Blog", wide: true },
 ];
 const cell = "min-h-[46px] min-w-11 items-center justify-center rounded-[13px] px-[9px] text-base font-medium hover:bg-tint hover:text-ink sm:px-3.5";
 
@@ -43,12 +43,13 @@ export function Dock() {
       {items.map((item) => (
         <JumpLink key={item.id} to={item.id} className={`${cell} ${item.wide ? "hidden sm:flex" : "flex"} ${current === item.id ? "bg-tint text-ink" : ""}`}>{item.label}</JumpLink>
       ))}
-      <button type="button" onClick={switchTheme} aria-label="Switch between light and dark" className={`${cell} flex`}>
+      <Link href="/blog" className={`${cell} hidden sm:flex ${current === "blog" ? "bg-tint text-ink" : ""}`}>Blog</Link>
+      {path !== "/" && <button type="button" onClick={switchTheme} aria-label="Switch between light and dark" className={`${cell} flex`}>
         <svg viewBox="0 0 24 24" aria-hidden="true" className="size-[19px]">
           <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
           <path d="M12 3a9 9 0 010 18z" fill="currentColor" />
         </svg>
-      </button>
+      </button>}
       <a href="#contact" className="btn ml-1 min-h-[46px]! rounded-[13px]! px-[17px]! text-base"><span className="hidden sm:inline">Work with me</span><span className="sm:hidden">Contact</span></a>
     </nav>
   );

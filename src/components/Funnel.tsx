@@ -1,47 +1,31 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useState } from "react";
 import { stages } from "@/data/funnel";
-import { FunnelCanvas } from "./FunnelCanvas";
-import { Pipeline } from "./Pipeline";
+import { Tabs } from "./Tabs";
 
 export function Funnel() {
-  const [picked, setPicked] = useState({ stage: 0, tap: 0 });
-  const tabs = useRef<HTMLDivElement>(null);
-  const stage = stages[picked.stage];
-  const pick = (index: number) => setPicked({ stage: index, tap: picked.tap + 1 });
-
-  const onKey = (event: KeyboardEvent) => {
-    const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-    if (!step) return;
-    const next = (picked.stage + step + stages.length) % stages.length;
-    pick(next);
-    (tabs.current!.children[next] as HTMLElement).focus();
-  };
-
+  const [picked, setPicked] = useState(0);
+  const stage = stages[picked];
   return (
-    <section id="funnel" className="wrap band">
-      <h2 className="title">One person for the whole funnel. <span>Pick a stage and watch the stack light up.</span></h2>
-      <div className="mt-[38px] overflow-hidden rounded-[22px] border border-line bg-card">
-        <FunnelCanvas stage={picked.stage} />
-        <div ref={tabs} role="tablist" aria-label="Funnel stages" onKeyDown={onKey} className="grid grid-cols-5 gap-[5px] border-y border-line p-2">
-          {stages.map((item, i) => (
-            <button key={item.name} type="button" role="tab" aria-selected={i === picked.stage} aria-controls="stage" tabIndex={i === picked.stage ? 0 : -1} onClick={() => pick(i)}
-              className="min-h-12 rounded-xl px-0.5 text-[clamp(14px,1.5vw,17px)] font-medium text-mute hover:text-ink aria-selected:bg-brand aria-selected:text-white">{item.name}</button>
-          ))}
-        </div>
-        <div id="stage" role="tabpanel" aria-live="polite" className="grid gap-x-16 gap-y-7 p-[clamp(24px,3.6vw,46px)] md:grid-cols-[1.6fr_1fr]">
+    <section id="funnel" className="screen">
+      <div className="wrap relative z-[1] w-full">
+        <h2 className="title">1 person for the whole funnel. <span className="lg:block">Pick a stage to see how I run it.</span></h2>
+        <div data-shape="funnel" data-picked={picked} className="mt-4 h-[clamp(140px,22svh,280px)] md:h-[clamp(170px,29svh,290px)]" />
+        <Tabs label="Funnel stages" names={stages.map((s) => s.name)} picked={picked} onPick={setPicked} panel="stage" />
+        <div id="stage" role="tabpanel" aria-label={stage.name} key={stage.name} className="rise mt-4 grid min-h-[306px] content-start gap-x-16 gap-y-4 md:min-h-[150px] md:mt-9 md:grid-cols-[1.5fr_1fr]">
           <div>
-            <h3 className="text-2xl font-medium">{stage.title}</h3>
-            <p className="mt-2.5 max-w-[34em] text-mute">{stage.text}</p>
+            <h3 className="text-[clamp(21px,2vw,26px)] font-medium">{stage.title}</h3>
+            <p className="mt-2 max-w-[34em] text-mute">{stage.text}</p>
+            <p className="mt-3 max-w-[34em]"><span className="text-sky">Done when</span> {stage.done}</p>
           </div>
-          <div>
-            <b className="block text-[clamp(46px,5.2vw,68px)] leading-[1.05] font-medium tracking-[-.055em] whitespace-nowrap">{stage.figure}</b>
-            <p className="mt-2.5 text-mute">{stage.caption}</p>
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 md:block">
+            <b className="text-[clamp(40px,5vw,68px)] leading-none font-medium tracking-tighter whitespace-nowrap">{stage.figure}</b>
+            <p className="text-mute md:mt-2">{stage.caption}</p>
+            <p className="basis-full text-[15px] text-mute md:mt-3">With {stage.tools.map((tool) => tool.name).join(", ")}</p>
           </div>
         </div>
       </div>
-      <Pipeline picked={picked} />
     </section>
   );
 }

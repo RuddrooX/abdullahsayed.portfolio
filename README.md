@@ -32,6 +32,7 @@ Until Supabase is connected, the form opens the visitor's email app instead.
 - `src/data`: all text, results and numbers. Edit these to change the content.
 - `content/blog`: one Markdown file for each post.
 - `src/components`: one file for each part of the page.
+- `src/lib/shapes.ts`: the pictures the dots turn into. `DotStage` moves the dots between them.
 - `src/lib`: the canvas runner, the dot alphabet and the lead form request.
 - `supabase/leads.sql`: the leads table and its security rules.
 
