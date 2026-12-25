@@ -50,7 +50,7 @@ export function Hero() {
           <span className="mt-1.5 block text-mute md:text-[19px]">{role.caption}</span>
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 md:mt-[min(32px,3svh)]">
-          <a href="#contact" className="btn">Start my project</a>
+          <a href="#contact" className="btn">Fix my sales</a>
           <Link href="/proof" className="group -mx-1.5 flex min-h-11 flex-col rounded-lg bg-navy/85 px-1.5 py-1 justify-center leading-tight">
             <span className="font-medium underline decoration-line decoration-2 underline-offset-[5px] group-hover:decoration-white">Source of Proof</span>
             <span className="mt-1.5 text-[13px] whitespace-nowrap text-mute md:text-[15px]">{proof.length} companies, {total}</span>

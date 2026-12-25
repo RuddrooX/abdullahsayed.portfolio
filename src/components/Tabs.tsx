@@ -3,7 +3,7 @@
 import { useRef, type KeyboardEvent } from "react";
 
 /** A row of tabs that also works with the arrow keys. */
-export function Tabs({ label, names, picked, onPick, panel }: { label: string; names: string[]; picked: number; onPick: (index: number) => void; panel: string }) {
+export function Tabs({ label, names, picked, onPick, panel }: { label: string; names: string[]; picked: number; onPick: (index: number) => void; panel: string; }) {
   const row = useRef<HTMLDivElement>(null);
   const onKey = (event: KeyboardEvent) => {
     const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;

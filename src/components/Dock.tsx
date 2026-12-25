@@ -51,7 +51,7 @@ export function Dock() {
           <path d="M12 3a9 9 0 010 18z" fill="currentColor" />
         </svg>
       </button>}
-      <a href="#contact" className="btn ml-1 min-h-[46px]! rounded-[13px]! px-[17px]! text-base"><span>Start <span className="hidden sm:inline">my </span>project</span></a>
+      <a href="#contact" className="btn ml-1 min-h-[46px]! rounded-[13px]! px-[17px]! text-base">Fix my sales</a>
     </nav>
   );
 }

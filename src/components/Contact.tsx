@@ -35,7 +35,7 @@ export function Contact() {
   const answer = needs.find((item) => item.need === need) ?? needs[0];
   const place = market === OTHER ? country.trim() : market;
   const message = `Hi Abdullah, I’m ${who} and ${need}.${place ? ` My buyers are in ${place}.` : ""} I’d like to start ${start}.`;
-  const mailto = `mailto:${site.email}?subject=${encodeURIComponent("Start my project")}&body=${encodeURIComponent(message)}`;
+  const mailto = `mailto:${site.email}?subject=${encodeURIComponent("Fix my sales")}&body=${encodeURIComponent(message)}`;
 
   const send = async (event: FormEvent) => {
     event.preventDefault();
@@ -45,7 +45,7 @@ export function Contact() {
     setStatus("Sending…");
     try {
       await saveLead({ who, need, market: place || null, start_when: start, email: email.trim() });
-      setStatus("Sent. Thank you, I’ll reply by email.");
+      setStatus("Sent. Thank you, I’ll reply within 24 hours.");
       setEmail("");
     } catch {
       setStatus("That didn’t send. Please copy the message and email it to me instead.");
@@ -65,7 +65,7 @@ export function Contact() {
   return (
     <section id="contact" className="screen">
       <div className="wrap relative z-[1] w-full">
-        <h2 className="title">Ready to hear yes more often? <span className="block">Finish the sentence. I’ll take it from there.</span></h2>
+        <h2 className="title">Want to hear yes more often? <span className="block">Tap your answers. I’ll reply within 24 hours.</span></h2>
         <form noValidate onSubmit={send} className="mt-5 grid gap-3 lg:mt-9 lg:grid-cols-[1.55fr_1fr] lg:gap-5">
           <div className="rounded-[24px] bg-card px-5 pt-4 pb-5 lg:rounded-[32px] lg:p-10">
             <p className="text-[clamp(20px,2.6vw,34px)] leading-[1.95] font-medium tracking-[-.025em]">

@@ -50,8 +50,8 @@ export const proof: Proof[] = [
   },
   {
     id: "wellness", company: "Wellness Pro Academy", place: "Online coaching, Wyoming", type: "B2C", dates: "Jan to Jun 2025", shape: "wellness-pro-academy", scene: "24 people, one for each sale",
-    title: "161,000 leads. 8 people. 24 sales I closed myself.", figure: "$37,000", caption: "in 1 quarter, about $1,540 a sale", amount: 37000,
-    clients: ["24 coaching clients"], facts: [["161,000", "leads on the team’s list"], ["8", "people I led"], ["CRM", "Moved it from Keap to GoHighLevel."]],
+    title: "161,000 leads. 8 people. 24 high-ticket sales.", figure: "$37,000", caption: "in 1 quarter, about $1,540 a sale", amount: 37000,
+    clients: ["24 high-ticket coaching clients"], facts: [["161,000", "leads on the team’s list"], ["8", "people I led"], ["CRM", "Moved it from Keap to GoHighLevel."]],
     tools: ["Skool", "Keap", "GoHighLevel"], slug: "wellness-pro-academy",
   },
 ];

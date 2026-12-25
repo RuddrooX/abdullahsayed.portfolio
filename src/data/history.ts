@@ -25,7 +25,7 @@ export const journey: Year[] = [
     { company: "Obito Digital", role: "Sales & Account Specialist", text: "Turned cold calls into 2 retainers: Fetch Wireless for 12 months and Peckman Law for 4. Then handled Fetch Wireless’s inbound calls." },
   ] },
   { year: "2025", figure: "$93,000", caption: "closed so far", title: "I led a team of 8.", stack: ["Sales Navigator", "Skool", "Keap", "GoHighLevel"], jobs: [
-    { company: "Wellness Pro Academy", role: "Sales & GTM Executive", text: "Led 8 people on a 161,000-lead list and closed 24 sales myself. Moved the CRM from Keap to GoHighLevel." },
+    { company: "Wellness Pro Academy", role: "Sales & GTM Executive", text: "Led 8 people on a 161,000-lead list and closed 24 high-ticket sales. Moved the CRM from Keap to GoHighLevel." },
     { company: "Shuttle", role: "B2B Sales & Key Accounts Manager", text: "Won DHL and Commure, which opened 8 new routes at $1,000+ each." },
   ] },
   { year: "2026", figure: "$115,500", caption: "closed so far", title: "I ran the whole funnel.", stack: ["Email automation", "Calendly", "Upselling", "Proposals"], jobs: [

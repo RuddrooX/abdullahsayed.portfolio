@@ -18,7 +18,7 @@ export function Footer() {
       <div className="wrap relative border-t border-line pt-9 lg:grid lg:grid-cols-[1fr_1.15fr] lg:gap-x-10 lg:pt-14">
         <div className="relative z-[1]">
           <p className="text-[21px] leading-snug tracking-tight lg:text-[26px]">{site.name}<br /><span className="text-mute">{site.title}</span></p>
-          <a href="#contact" className="btn mt-5">Start my project</a>
+          <a href="#contact" className="btn mt-5">Fix my sales</a>
           <nav aria-label="Footer" className="mt-6 grid grid-cols-[repeat(3,auto)] justify-between gap-x-4 lg:mt-14 lg:justify-start lg:gap-x-16">
             {columns.map((items, i) => (
               <div key={i}>{items.map(([label, to]) => to.startsWith("/")

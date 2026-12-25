@@ -153,7 +153,7 @@ const crowd: Shape = {
   width: 276, height: 164, count: 24 * body.length,
   place(i, time, _picked, spot) {
     const who = Math.floor(i / body.length), dot = body[i % body.length], x = 21 + (who % 6) * 47, y = 18.5 + Math.floor(who / 6) * 42;
-    const size = blink(who, time, 3400) + 0.3 * near(x, y, 46) + 0.45 * tapped(x, y, time, 0.4);
+    const size = blink(who, time, 3400) + 0.14 * near(x, y, 46) + 0.14 * tapped(x, y, time, 0.4);
     spot.x = x + dot.x * size; spot.y = y + dot.y * size;
     spot.blue = dot.blue ? 1 : 0; spot.light = 1; spot.size = dot.size * size;
   },
