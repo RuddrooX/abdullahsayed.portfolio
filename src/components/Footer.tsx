@@ -7,7 +7,7 @@ import { Portrait } from "./Portrait";
 
 const columns = [
   [["Work", "work"], ["Funnel", "funnel"], ["Journey", "journey"]],
-  [["Competitions", "/achievements"], ["Blog", "blog"], ["Back to top", ""]],
+  [["Competitions", "/achievements"], ["Blog", "/blog"], ["Back to top", ""]],
 ];
 const link = "flex min-h-11 items-center hover:text-sky max-[360px]:text-[15px]";
 
