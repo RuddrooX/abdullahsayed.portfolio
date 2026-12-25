@@ -7,7 +7,7 @@ import { Me } from "./Me";
 
 const columns: [string, string][][] = [
   [["Work", "work"], ["Funnel", "funnel"], ["Journey", "journey"]],
-  [["Proof", "/proof"], ["Blog", "/blog"], ["Achievements", "/achievements"]],
+  [["Source of Proof", "/proof"], ["Blog", "/blog"], ["Achievements", "/achievements"]],
 ];
 const link = "flex min-h-11 items-center hover:text-sky";
 

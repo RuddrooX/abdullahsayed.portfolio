@@ -45,7 +45,7 @@ export function Dock() {
       ))}
       <Link href="/proof" className={`${cell} flex ${current === "proof" ? "bg-tint text-ink" : ""}`}>Proof</Link>
       <Link href="/blog" className={`${cell} hidden sm:flex ${current === "blog" ? "bg-tint text-ink" : ""}`}>Blog</Link>
-      {path !== "/" && <button type="button" onClick={switchTheme} aria-label="Switch between light and dark" className={`${cell} hidden min-[400px]:flex`}>
+      {path !== "/" && !path.startsWith("/proof") && <button type="button" onClick={switchTheme} aria-label="Switch between light and dark" className={`${cell} hidden min-[400px]:flex`}>
         <svg viewBox="0 0 24 24" aria-hidden="true" className="size-[19px]">
           <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
           <path d="M12 3a9 9 0 010 18z" fill="currentColor" />

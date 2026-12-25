@@ -4,7 +4,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { table } from "@/lib/career";
 import { makePainter, PARTS } from "@/lib/painter";
-import { cities, globe, most, project, shapes, touch, type Shape, type ShapeName, type Spot } from "@/lib/shapes";
+import { cities, globe, most, project, shapes, type Shape, type ShapeName, type Spot } from "@/lib/shapes";
+import { touch } from "@/lib/touch";
 
 /**
  * One field of dots for the whole page. Every element with data-shape is a place for it to settle,

@@ -1,4 +1,6 @@
 import { career } from "./career";
+import { touch } from "./touch";
+import { campaigns, deals, pages, pools } from "./proof-shapes";
 import land from "@/data/land.json";
 import scenes from "@/data/scenes.json";
 
@@ -18,8 +20,6 @@ const RAD = Math.PI / 180;
 /** The same "random" number between 0 and 1 for the same i, every time */
 const chance = (i: number, salt = 1) => { const n = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453; return n - Math.floor(n); };
 
-/** Where the pointer is and where the last tap was, in the units of the shape on screen */
-export const touch = { x: -999, y: -999, tapX: -999, tapY: -999, tapTime: -9999 };
 /** 0 to 1: how close the pointer is */
 const near = (x: number, y: number, reach: number) => Math.max(0, 1 - Math.hypot(x - touch.x, y - touch.y) / reach);
 /** 0 to 1: a pop that spreads out from the last tap */
@@ -239,6 +239,10 @@ export const shapes = {
   "wellness-pro-academy": crowd,
   "elevate-living-estates": street,
   funnel,
+  deals,
+  campaigns,
+  pools,
+  pages,
   career,
 } satisfies Record<string, Shape>;
 export type ShapeName = keyof typeof shapes;

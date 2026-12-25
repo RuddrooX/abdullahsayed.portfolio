@@ -4,14 +4,14 @@ import { PageHeader } from "@/components/PageHeader";
 import { WinPhoto } from "@/components/WinPhoto";
 import { awards } from "@/data/history";
 
-export const metadata: Metadata = { title: "Achievements that shaped me", description: "Marketing and branding solutions and start-up MVPs that Abdullah Sayed built and pitched to judges." };
+export const metadata: Metadata = { title: "Achievements that shaped my GTM Sales mindset", description: "Marketing and branding solutions and start-up MVPs that Abdullah Sayed built and pitched to judges." };
 
 const recognised = new Set([13, 41, 56, 63, 71, 78, 84, 89]);
 
 export default function Achievements() {
   return (
     <article>
-      <PageHeader back="journey" title="Achievements that shaped me"
+      <PageHeader back="journey" title="Achievements that shaped my GTM Sales mindset"
         text="With my teams, I built marketing and branding solutions for business cases, and start-up MVPs for ideation rounds. I’ve pitched 90+ times since 2021, and most ended in a no. That taught me to come back with something better.">
         <figure>
           <svg viewBox="0 0 300 120" role="img" aria-label="90 dots, one for each time I pitched, with 8 lit for the ones that earned recognition" className="go block w-full" style={{ "--n": 55 } as CSSProperties}>
