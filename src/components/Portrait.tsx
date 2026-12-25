@@ -34,63 +34,118 @@ void main() {
   gl_FragColor = vec4(mix(vec3(.45, .62, 1.), vec3(1.), smoothstep(.3, .75, light)), 1.) * edge * light;
 }`;
 
+type View = { form: number; turn: number; tilt: number; time: number };
+type Painter = { load: (data: Uint16Array) => void; resize: (width: number, height: number, unit: number) => void; draw: (view: View) => void };
+
+/** Draws every particle on the graphics chip. Gives nothing back where that isn't available. */
+function onGraphicsChip(canvas: HTMLCanvasElement): Painter | null {
+  const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
+  if (!gl) return null;
+  const program = gl.createProgram()!;
+  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
+    const shader = gl.createShader(type)!;
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(program, shader);
+  }
+  gl.linkProgram(program);
+  gl.useProgram(program);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  const at = Object.fromEntries(["form", "turn", "tilt", "time", "unit", "size", "view"].map((name) => [name, gl.getUniformLocation(program, name)]));
+  let count = 0;
+  const set = (name: string, values: Uint16Array | Float32Array, size: number, type: number, whole: boolean) => {
+    const place = gl.getAttribLocation(program, name);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, values as BufferSource, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(place);
+    gl.vertexAttribPointer(place, size, type, whole, 0, 0);
+  };
+  return {
+    load(data) {
+      count = data.length / 4;
+      set("a", data, 4, gl.UNSIGNED_SHORT, true);
+      set("seed", Float32Array.from({ length: count }, (_, i) => (i * 0.618034) % 97), 1, gl.FLOAT, false);
+    },
+    resize(width, height, unit) {
+      gl.viewport(0, 0, width, height);
+      gl.uniform2f(at.view, width, height);
+      gl.uniform1f(at.unit, unit);
+      gl.uniform1f(at.size, Math.max(1.5, unit / 340));
+    },
+    draw({ form, turn, tilt, time }) {
+      gl.uniform1f(at.form, form);
+      gl.uniform1f(at.turn, turn);
+      gl.uniform1f(at.tilt, tilt);
+      gl.uniform1f(at.time, time);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArrays(gl.POINTS, 0, count);
+    },
+  };
+}
+
+/** The same picture without the graphics chip, with half the particles so it stays quick. */
+function onCanvas(canvas: HTMLCanvasElement): Painter {
+  const c = canvas.getContext("2d")!;
+  let data: Uint16Array = new Uint16Array(), width = 0, height = 0, unit = 1;
+  const loose = Float32Array.from({ length: 36000 }, () => Math.random());
+  return {
+    load(values) { data = values; },
+    resize(w, h, u) { [width, height, unit] = [w, h, u]; },
+    draw({ form, turn, tilt }) {
+      const paths = Array.from({ length: 6 }, () => new Path2D());
+      const cos = Math.cos(turn), sin = Math.sin(turn), up = Math.cos(tilt), lean = Math.sin(tilt), size = Math.max(1.3, unit / 330);
+      for (let i = 0, n = 0; i < data.length; i += 8, n += 3) {
+        let t = Math.max(0, Math.min(1, form * 1.5 - loose[n % 36000] * 0.5));
+        t = t * t * (3 - 2 * t);
+        const far = 1 - t, bright = data[i + 3] / 65535;
+        const x = (data[i] / 65535 - 0.5) * RATIO + (loose[(n + 1) % 36000] - 0.5) * far * 2.2;
+        const y = 0.5 - data[i + 1] / 65535 + ((loose[(n + 2) % 36000] - 0.5) * 0.9 - 0.35 * far) * far * 1.3;
+        const z = (data[i + 2] / 65535 - 0.42) * 0.34, zz = z * cos - x * sin;
+        const deep = unit / (1 - (zz * up + y * lean) * 0.42), r = size * (0.7 + 0.7 * bright);
+        paths[Math.min(5, Math.floor((0.3 + 0.7 * bright) * (0.35 + 0.65 * t) * 6))].rect(width / 2 + (x * cos + z * sin) * deep, height / 2 - (y * up - zz * lean) * deep, r, r);
+      }
+      c.clearRect(0, 0, width, height);
+      paths.forEach((path, i) => {
+        c.globalAlpha = (i + 1) / 6;
+        c.fillStyle = i < 3 ? "#8fb2ff" : "#fff";
+        c.fill(path);
+      });
+    },
+  };
+}
+
 /** 24,000 particles that gather into a portrait as the page reaches its end. Drag, or move the mouse, to turn it. */
 export function Portrait() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = ref.current!;
-    const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
-    if (!gl) return;
+    const painter = onGraphicsChip(canvas) ?? onCanvas(canvas);
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let count = 0, request = 0, seen = false, gone = false;
+    let ready = false, request = 0, seen = false, gone = false;
     let form = still ? 1 : 0, turn = 0, tilt = 0, aimX = 0, aimY = 0, dragging: number | null = null, spun = 0;
 
-    const program = gl.createProgram()!;
-    for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
-      const shader = gl.createShader(type)!;
-      gl.shaderSource(shader, source);
-      gl.compileShader(shader);
-      gl.attachShader(program, shader);
-    }
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
-    gl.useProgram(program);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    const at = Object.fromEntries(["form", "turn", "tilt", "time", "unit", "size", "view"].map((name) => [name, gl.getUniformLocation(program, name)]));
-
     const load = async () => {
-      const data = new Uint16Array(await (await fetch(file)).arrayBuffer());
+      const response = await fetch(file);
+      if (!response.ok) return;
+      const data = new Uint16Array(await response.arrayBuffer());
       if (gone) return;
-      const set = (name: string, values: Uint16Array | Float32Array, size: number, type: number, whole: boolean) => {
-        const place = gl.getAttribLocation(program, name);
-        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-        gl.bufferData(gl.ARRAY_BUFFER, values as BufferSource, gl.STATIC_DRAW);
-        gl.enableVertexAttribArray(place);
-        gl.vertexAttribPointer(place, size, type, whole, 0, 0);
-      };
-      count = data.length / 4;
-      set("a", data, 4, gl.UNSIGNED_SHORT, true);
-      set("seed", Float32Array.from({ length: count }, (_, i) => (i * 0.618034) % 97), 1, gl.FLOAT, false);
+      painter.load(data);
+      ready = true;
       wake();
     };
 
     const draw = (time: number) => {
       request = 0;
-      if (!seen || !count) return;
+      if (!seen || !ready) return;
       const box = canvas.getBoundingClientRect();
       const goal = Math.max(0, Math.min(1, (innerHeight - box.top - box.height * 0.12) / (Math.min(box.height, innerHeight) * 0.78)));
       form = still ? 1 : form + (goal - form) * 0.16;
       if (dragging === null) spun *= 0.96;
       turn += ((1 - goal) * -0.9 + aimX * 0.34 + spun - turn) * 0.09;
       tilt += (aimY * 0.13 - tilt) * 0.09;
-      gl.uniform1f(at.form, form);
-      gl.uniform1f(at.turn, turn);
-      gl.uniform1f(at.tilt, tilt);
-      gl.uniform1f(at.time, still ? 0 : time / 1000);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.drawArrays(gl.POINTS, 0, count);
+      painter.draw({ form, turn, tilt, time: still ? 0 : time / 1000 });
       canvas.dataset.form = form.toFixed(2);
       if (!still) wake();
     };
@@ -100,11 +155,7 @@ export function Portrait() {
       const density = Math.min(2.5, devicePixelRatio || 1);
       canvas.width = canvas.clientWidth * density;
       canvas.height = canvas.clientHeight * density;
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      const unit = Math.min(canvas.height * 1.02, (canvas.width * 0.98) / RATIO);
-      gl.uniform2f(at.view, canvas.width, canvas.height);
-      gl.uniform1f(at.unit, unit);
-      gl.uniform1f(at.size, Math.max(1.5, unit / 340));
+      painter.resize(canvas.width, canvas.height, Math.min(canvas.height * 1.02, (canvas.width * 0.98) / RATIO));
       wake();
     });
     const near = new IntersectionObserver(([entry]) => {

@@ -40,12 +40,12 @@ export function Dock() {
 
   return (
     <nav aria-label="Main" className="fixed bottom-[max(14px,env(safe-area-inset-bottom))] left-1/2 z-20 flex w-max -translate-x-1/2 items-center gap-0.5 rounded-[19px] border border-line bg-card p-1.5 whitespace-nowrap text-mute shadow-[0_10px_30px_rgb(10_26_58/.2)]">
-      <JumpLink aria-label="Home" className={`${cell} hidden text-ink ${path === "/" ? "min-[361px]:flex" : "min-[400px]:flex"}`}><Logo size="size-5" /></JumpLink>
+      <JumpLink aria-label="Home" className={`${cell} hidden text-ink min-[361px]:flex`}><Logo size="size-5" /></JumpLink>
       {items.map((item) => (
         <JumpLink key={item.id} to={item.id} className={`${cell} ${item.wide ? "hidden sm:flex" : "flex"} ${current === item.id ? "bg-tint text-ink" : ""}`}>{item.label}</JumpLink>
       ))}
       <Link href="/blog" className={`${cell} hidden sm:flex ${current === "blog" ? "bg-tint text-ink" : ""}`}>Blog</Link>
-      {path !== "/" && <button type="button" onClick={switchTheme} aria-label="Switch between light and dark" className={`${cell} flex`}>
+      {path !== "/" && <button type="button" onClick={switchTheme} aria-label="Switch between light and dark" className={`${cell} hidden min-[400px]:flex`}>
         <svg viewBox="0 0 24 24" aria-hidden="true" className="size-[19px]">
           <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
           <path d="M12 3a9 9 0 010 18z" fill="currentColor" />
