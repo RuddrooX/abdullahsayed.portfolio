@@ -8,6 +8,8 @@ export type Shape = {
   width: number; height: number; count: number;
   /** Stretch to fill the space instead of keeping the proportions */
   stretch?: boolean;
+  /** The width in pixels where a stretched shape has dots of normal size */
+  natural?: number;
   place: (i: number, time: number, picked: number, spot: Spot) => void;
 };
 type Dot = { x: number; y: number; size: number; light: number; blue?: boolean };
@@ -130,25 +132,43 @@ const houses = [
   ...[0, 1, 2, 3, 4].flatMap((i) => picture(house, 10 + i * 62, 134, 4.6, 1.75)),
 ];
 
-/* ---------- Funnel and career, both 5 columns wide so they line up with their buttons ---------- */
+/* ---------- Funnel: 5 tiers, a wide mouth and a narrow spout ---------- */
 
-const FLOW = 1500;
+const TIERS = 5, ROWS = 5, WIDE = 31;
+/** Half the width of the funnel at a height from 0 (top) to 1 (bottom) */
+const half = (y: number) => (y < 0.62 ? 0.5 - (y / 0.62) * 0.34 : 0.16 - ((y - 0.62) / 0.38) * 0.05);
+const wall = Array.from({ length: TIERS * ROWS }, (_, n) => {
+  const tier = Math.floor(n / ROWS), row = n % ROWS, y = (tier + 0.1 + row * 0.19) / TIERS;
+  const across = Math.max(3, Math.round(half(y) * 2 * WIDE));
+  return Array.from({ length: across }, (_, k) => ({ x: 0.5 + (k - (across - 1) / 2) / WIDE, y, tier, row }));
+}).flat();
+const LEADS = 54, OUT = 5;
+/** picked is how far down the funnel the reader is, from 0 to 5 */
 const funnel: Shape = {
-  width: 5, height: 1, count: FLOW, stretch: true,
+  width: 1, height: 1, count: wall.length + LEADS + OUT, stretch: true, natural: 300,
   place(i, time, picked, spot) {
-    const t = (chance(i) + time * 0.000035 * (0.75 + chance(i, 2) * 0.5)) % 1;
-    const stage = Math.min(4, Math.floor(t * 5)), room = 0.47 - 0.37 * t ** 0.8;
-    const leaves = 0.12 + chance(i, 4) * 1.25; // most dots drop out before the end
-    const out = Math.max(0, t - leaves), side = (chance(i, 5) - 0.5) * 2;
-    const here = stage === picked;
-    spot.x = t * 5;
-    spot.y = 0.5 + side * room + Math.sign(side) * out * 2.2;
-    spot.blue = !here;
-    spot.light = Math.max(0, 1 - out * 16) * Math.min(1, t * 25, (1 - t) * 25) * (here ? 1 : 0.62);
-    spot.size = (here ? 2.5 : 1.75) * Math.min(1, spot.light * 3);
-    spot.jump = t < 0.01;
+    if (i < wall.length) {
+      const dot = wall[i], at = Math.min(TIERS - 1, Math.floor(picked)), full = (picked - at) / 0.55 * ROWS;
+      const here = dot.tier === at, filled = here && dot.row <= full;
+      spot.x = dot.x; spot.y = dot.y;
+      spot.blue = !filled;
+      spot.light = filled || dot.tier < at ? 1 : here ? 0.7 : 0.36;
+      spot.size = filled ? 3.5 : dot.tier < at ? 2.8 : 2.1;
+      return;
+    }
+    const n = i - wall.length, t = (chance(n, 8) + time * 0.00016 * (0.7 + chance(n, 9) * 0.6)) % 1;
+    spot.blue = false; spot.jump = t < 0.03;
+    if (n < LEADS) { // leads dropping into the mouth
+      spot.x = 0.5 + (chance(n, 6) - 0.5) * (1.08 - t * 0.14); spot.y = -0.17 + t * 0.17;
+      spot.light = Math.min(1, t * 5) * 0.8; spot.size = 2;
+    } else { // customers leaving the spout
+      spot.x = 0.5; spot.y = 1 + (((n - LEADS) / OUT + time * 0.00016) % 1) * 0.12;
+      spot.jump = spot.y < 1.01; spot.light = 1 - (spot.y - 1) * 7; spot.size = 3;
+    }
   },
 };
+
+/* ---------- Career: 5 columns that line up with the year buttons ---------- */
 
 const ACROSS = 11, UP = 4;
 const steps = [0, 1, 2, 3, 4].flatMap((year) => Array.from({ length: ACROSS * UP * (year + 1) }, (_, k) => ({ year, column: k % ACROSS, row: Math.floor(k / ACROSS) })));

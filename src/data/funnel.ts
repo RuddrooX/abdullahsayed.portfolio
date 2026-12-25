@@ -12,14 +12,14 @@ export type Stage = {
 export const stages: Stage[] = [
   {
     name: "Find", title: "Build the target list",
-    text: "I work out who is a good fit, watch for buying signals such as new hiring, and find the person who decides. One list covers garment companies across Bangladesh.",
+    text: "I pick companies that fit, watch for a reason to buy now, such as new hiring, and find who decides.",
     done: "every name has a reason to call this week.",
-    figure: "800", caption: "companies on one target list",
+    figure: "800", caption: "garment companies on 1 list",
     tools: [{ name: "Sales Navigator", job: "Decision-makers" }, { name: "Wellfound", job: "Buying signals" }, { name: "Apollo.io", job: "Contact data" }],
   },
   {
     name: "Reach", title: "Call first, then follow up",
-    text: "I start with the phone and back it up with email and LinkedIn, so a prospect hears from me in more than one place.",
+    text: "I start with the phone, then back it up with email and LinkedIn.",
     done: "they’ve had a call, an email and a LinkedIn message.",
     figure: "110+", caption: "cold calls a day at Shuttle",
     tools: [{ name: "ViciDial", job: "High-volume calls" }, { name: "Google Dialer", job: "Direct calls" }, { name: "LinkedIn", job: "Social touch" }],
@@ -28,7 +28,7 @@ export const stages: Stage[] = [
     name: "Qualify", title: "Book only real meetings",
     text: "I ask what the business needs before I pitch. At Obby, automated email follow-up lifted booked calls by 34%.",
     done: "I know the problem, who decides and by when.",
-    figure: "47", caption: "qualified leads a month at Obito Digital",
+    figure: "47", caption: "qualified leads a month",
     tools: [{ name: "GoHighLevel", job: "Automated follow-up" }, { name: "Respond.io", job: "Inbound messages" }],
   },
   {
@@ -42,7 +42,7 @@ export const stages: Stage[] = [
     name: "Grow", title: "Keep the customer",
     text: "After the sale I stay in touch and offer the next useful thing. At Elevate that was early check-in.",
     done: "they’ve had a result and know what comes next.",
-    figure: "30%", caption: "higher upsell uptake at Elevate",
+    figure: "30%", caption: "higher upsell uptake",
     tools: [{ name: "Notion", job: "Account notes" }, { name: "Excel", job: "Reporting" }],
   },
 ];

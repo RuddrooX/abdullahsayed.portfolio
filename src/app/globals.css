@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Some phones say they can hover, which leaves a tapped button looking picked */
+@custom-variant hover (@media (hover: hover) and (pointer: fine) { &:hover });
+@custom-variant tall (@media (min-height: 600px));
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
@@ -62,8 +65,8 @@
 @utility wrap { max-width: 1168px; margin-inline: auto; padding-inline: 24px; }
 @utility band { padding-top: clamp(76px, 8.5vw, 124px); }
 /* One section, one screen */
-@utility screen { display: flex; align-items: center; min-height: 100svh; padding-block: clamp(36px, 7svh, 90px) clamp(84px, 11svh, 104px); }
-@utility title { font-size: clamp(30px, 3.9vw, 45px); max-width: 20em; & span { color: var(--mute); } }
+@utility screen { display: flex; align-items: center; min-height: 100svh; padding-block: clamp(26px, 5.5svh, 90px) clamp(84px, 11svh, 104px); }
+@utility title { font-size: clamp(27px, 3.9vw, 45px); max-width: 20em; & span { color: var(--mute); } }
 @utility btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding-inline: 24px;
   border-radius: 14px; background: #1f5eff; color: #fff; font-weight: 500; white-space: nowrap;
@@ -97,6 +100,9 @@ body:has(.home) { background: #0a1a3a; }
 .read-bar { position: fixed; z-index: 15; inset: 0 0 auto; height: 4px; background: var(--color-sky); transform-origin: left; transform: scaleX(0); }
 @supports (animation-timeline: scroll()) { .read-bar { animation: read linear both; animation-timeline: scroll(); } }
 @keyframes read { to { transform: scaleX(1); } }
+
+/* A soft blue light around Abdullah in the competition photos */
+.me { filter: drop-shadow(0 0 5px rgb(143 178 255 / 0.75)) drop-shadow(0 0 22px rgb(31 94 255 / 0.7)); }
 
 .article { font-size: 18px; line-height: 1.7; }
 .article h2 { font-size: 26px; margin-top: 40px; }

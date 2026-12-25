@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { PageHeader } from "@/components/PageHeader";
-import { awards, climb } from "@/data/history";
+import { WinPhoto } from "@/components/WinPhoto";
+import { awards } from "@/data/history";
 
 export const metadata: Metadata = { title: "Case competitions" };
 
@@ -21,22 +22,25 @@ export default function Achievements() {
           <figcaption className="mt-[18px] text-[#c5d4f2]">Each dot is an entry. White marks 2 wins, 5 runner-up finishes and 1 global top 10.</figcaption>
         </figure>
       </PageHeader>
-      <div className="wrap pb-[clamp(70px,8vw,110px)]">
-        <ol className="grid gap-x-6 gap-y-5 pt-[clamp(44px,5vw,68px)] md:grid-cols-4">
-          {climb.map((step) => (
-            <li key={step.year} className="border-t-[3px] border-line pt-4 last:border-brand">
-              <b className="mb-2.5 block text-4xl leading-[1.1] font-medium tracking-[-.05em]">{step.year}</b>
-              <h3>{step.title}</h3>
-              <p className="mt-1 text-base text-mute">{step.text}</p>
+      <div className="wrap pt-[clamp(52px,6vw,84px)] pb-[clamp(70px,8vw,110px)]">
+        <h2 className="title">The 8 that came through. <span>I’m in colour. The people in grey are my teammates.</span></h2>
+        <p className="mt-4 text-mute">Tap a photo to see the original.</p>
+        <ul className="mt-9 grid gap-x-6 gap-y-10 md:grid-cols-2 md:gap-y-14">
+          {awards.map((award) => award.photo && award.me && (
+            <li key={award.name}>
+              <WinPhoto photo={award.photo} me={award.me} alt={`${award.name}, ${award.place}`} />
+              <p className="mt-4 font-medium text-acc">{award.place}</p>
+              <h3 className="mt-0.5 text-[22px]">{award.name}</h3>
+              <p className="mt-0.5 text-mute">{award.host}</p>
             </li>
           ))}
-        </ol>
-        <h2 className="mt-[clamp(48px,6vw,76px)] text-[clamp(26px,3vw,36px)]">The eight that came through</h2>
-        <ul className="pt-5">
-          {awards.map((award) => (
-            <li key={award.name} className="grid items-baseline gap-x-7 gap-y-1 border-b border-line py-5 md:grid-cols-[180px_1fr]">
-              <b className="font-medium text-acc">{award.place}</b>
-              <div><h3>{award.name}</h3><p className="text-mute">{award.host}</p></div>
+        </ul>
+        <ul className="mt-12 grid gap-x-6 border-t border-line pt-8 max-md:gap-y-7 md:mt-16 md:grid-cols-2">
+          {awards.filter((award) => !award.photo).map((award) => (
+            <li key={award.name}>
+              <p className="font-medium text-acc">{award.place}</p>
+              <h3 className="mt-0.5 text-[22px]">{award.name}</h3>
+              <p className="mt-0.5 text-mute">{award.host}</p>
             </li>
           ))}
         </ul>

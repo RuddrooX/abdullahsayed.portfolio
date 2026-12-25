@@ -85,7 +85,7 @@ export function DotStage() {
       const unit = Math.min(box.width / shape.width, box.height / shape.height);
       const ux = shape.stretch ? box.width / shape.width : unit, uy = shape.stretch ? box.height / shape.height : unit;
       const left = box.left + (box.width - ux * shape.width) / 2, top = box.top + (box.height - uy * shape.height) / 2;
-      const grow = shape.stretch ? Math.min(1.25, Math.max(0.72, box.width / 900)) : unit;
+      const grow = shape.stretch ? Math.min(1.25, Math.max(0.72, box.width / (shape.natural ?? 900))) : unit;
       // Dots ride along with the page while it scrolls, so they never lag behind their section
       const dx = box.left - boxLeft, dy = box.top - boxTop;
       [boxLeft, boxTop] = [box.left, box.top];
