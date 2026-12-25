@@ -15,25 +15,25 @@ import vitalizers from "@/images/competitions/vitalizers.webp";
 import vitalizersMe from "@/images/competitions/vitalizers-me.webp";
 
 type Job = { company: string; role: string; text: string; link?: { label: string; href: string } };
-export type Year = { year: string; added: string; figure: string; caption: string; title: string; jobs: Job[]; stack: string[] };
+export type Year = { year: string; figure: string; caption: string; title: string; jobs: Job[]; stack: string[] };
 
 export const journey: Year[] = [
-  { year: "2023", added: "Open", figure: "7 clients", caption: "won in my first sales role", title: "Learned to open doors", stack: ["Apollo.io", "Wellfound", "Cold email"], jobs: [
+  { year: "2023", figure: "7 clients", caption: "won in my first sales role", title: "I learned to open doors.", stack: ["Apollo.io", "Wellfound", "Cold email"], jobs: [
     { company: "Synergy Sail Technology", role: "Sales Development Representative", text: "Won 6 retainer clients. Signed myWellabee, an online store, by following buying signals on Wellfound. Earned a Quarterly Performance Award." },
   ] },
-  { year: "2024", added: "Close", figure: "$56,000", caption: "closed so far", title: "Learned to close", stack: ["Apollo.io", "Cold calling", "Discovery calls"], jobs: [
+  { year: "2024", figure: "$56,000", caption: "closed so far", title: "Then I learned to close.", stack: ["Apollo.io", "Cold calling", "Discovery calls"], jobs: [
     { company: "Obito Digital", role: "Sales & Account Specialist", text: "Turned cold calls into 2 retainers: Fetch Wireless for 12 months and Peckman Law for 4. Then handled Fetch Wireless’s inbound calls." },
   ] },
-  { year: "2025", added: "Lead", figure: "$93,000", caption: "closed so far", title: "Led a team and key accounts", stack: ["Sales Navigator", "Skool", "Keap", "GoHighLevel"], jobs: [
+  { year: "2025", figure: "$93,000", caption: "closed so far", title: "I led a team of 8.", stack: ["Sales Navigator", "Skool", "Keap", "GoHighLevel"], jobs: [
     { company: "Wellness Pro Academy", role: "Sales & GTM Executive", text: "Led 8 people and closed 24 sales myself. Moved the CRM from Keap to GoHighLevel." },
     { company: "Shuttle", role: "B2B Sales & Key Accounts Manager", text: "Won DHL and Commure, which opened 8 new routes." },
   ] },
-  { year: "2026", added: "Run it all", figure: "$115,500", caption: "closed so far", title: "Ran the whole funnel", stack: ["Email automation", "Calendly", "Upselling", "Proposals"], jobs: [
+  { year: "2026", figure: "$115,500", caption: "closed so far", title: "I ran the whole funnel.", stack: ["Email automation", "Calendly", "Upselling", "Proposals"], jobs: [
     { company: "Obby", role: "Sales Development Specialist", text: "Closed 3 pool builders. Automated follow-up lifted booked calls by 34%." },
     { company: "Elevate Living Estates", role: "Inbound Sales & Guest Relations", text: "43 of 43 guests left 5 stars." },
     { company: "AWNN", role: "Sales & GTM Strategy Lead", text: "Signed Basenote UK. Pitched 6 Unilever brands and Coca-Cola Bangladesh." },
   ] },
-  { year: "Now", added: "Build", figure: "2 brands", caption: "I’m helping to grow", title: "Building my own", stack: ["Learning Clay", "n8n", "Make.com"], jobs: [
+  { year: "Now", figure: "2 brands", caption: "I’m helping to grow", title: "Now I build brands too.", stack: ["Learning Clay", "n8n", "Make.com"], jobs: [
     { company: "Storiél", role: "Clothing brand", text: "Positioning, the offer and go-to-market.", link: { label: "Facebook", href: "https://www.facebook.com/storiel.global" } },
     { company: "Co.Lab Studio", role: "Influencer agency", text: "Brand outreach and automated follow-up.", link: { label: "Instagram", href: "https://www.instagram.com/colab_.studio/" } },
   ] },

@@ -5,36 +5,30 @@ import { useHeld } from "@/lib/useHeld";
 import { Panels } from "./Panels";
 import { Tabs } from "./Tabs";
 
-/** Stays on screen while the page scrolls through the years. */
+/** Stays on screen while the page scrolls through the years. The dots become a new object for each one. */
 export function Journey() {
   const { section, picked, pick } = useHeld(journey.length);
   return (
-    <section ref={section} id="journey" className="taller:h-[190svh]">
+    <section ref={section} id="journey" className="taller:h-[200svh]">
       <div className="screen taller:sticky taller:top-0">
-        <div className="wrap relative z-[1] w-full">
-          <h2 className="title">First dial to whole funnel. <span className="lg:block">Scroll through the years.</span></h2>
-          <div data-shape="career" data-held={journey.length} data-picked={picked} className="mt-4 h-[clamp(84px,13svh,270px)] md:h-[clamp(120px,23svh,260px)]" />
-          <Tabs label="Years" names={journey.map((e) => e.year)} notes={journey.map((e) => e.added)} picked={picked} onPick={pick} panel="year" />
-          <Panels picked={picked} className="mt-3 md:mt-7" items={journey.map((entry, i) => ({ key: entry.year, body: (
-            <div id={i === picked ? "year" : undefined} role="tabpanel" aria-label={entry.year} className="gap-x-16 md:grid md:grid-cols-[auto_1fr]">
-              <div className="flex flex-wrap items-baseline gap-x-3 md:block md:w-[300px]">
-                <b className="text-[clamp(36px,4.6vw,62px)] leading-none font-medium tracking-tighter whitespace-nowrap">{entry.figure}</b>
-                <span className="text-base text-mute md:mt-1.5 md:block">{entry.caption}</span>
+        <div className="wrap relative z-[1] grid w-full gap-x-14 lg:grid-cols-[1.05fr_1fr]">
+          <h2 className="text-[17px] leading-snug font-normal tracking-normal text-mute lg:text-[21px]">From first dial to whole funnel</h2>
+          <div data-shape="career" data-held={journey.length} data-picked={picked} role="img"
+            aria-label="Dots that form a ringing phone, a contract being signed, a team of 9, a turning funnel, then a panjabi and a play button. Drag to turn them."
+            className="mt-2 h-[clamp(150px,33svh,320px)] cursor-grab touch-pan-y active:cursor-grabbing lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mt-0 lg:h-[min(70svh,600px)] lg:self-center" />
+          <div className="years mt-3 lg:mt-6"><Tabs label="Years" names={journey.map((e) => e.year)} picked={picked} onPick={pick} panel="year" /></div>
+          <Panels picked={picked} className="mt-2 lg:mt-8" items={journey.map((entry, i) => ({ key: entry.year, body: (
+            <div id={i === picked ? "year" : undefined} role="tabpanel" aria-label={entry.year}>
+              <h3 className="text-[clamp(27px,min(4.6vw,7.4svh),60px)] leading-[1.06] font-medium tracking-[-.04em] text-balance">{entry.title}</h3>
+              <p className="mt-1.5 text-[17px] leading-snug text-sky lg:mt-4 lg:text-[21px]"><b className="font-medium">{entry.figure}</b> {entry.caption}</p>
+              <div className="mt-2.5 grid gap-y-1.5 lg:mt-7 lg:gap-y-3">
+                {entry.jobs.map((job) => (
+                  <p key={job.company} className="max-w-[36em] text-[15px] leading-snug text-mute lg:text-[17px] lg:leading-normal">
+                    <b className="font-medium text-white">{job.company}</b> <span className="hidden lg:inline">{job.role}. </span>{job.text}{job.link && <> <a href={job.link.href} className="text-white underline underline-offset-4">{job.link.label}</a></>}
+                  </p>
+                ))}
               </div>
-              <div>
-                <h3 className="mt-2.5 text-[clamp(19px,1.9vw,24px)] font-medium md:mt-0">{entry.title}</h3>
-                <div className={`mt-1.5 grid gap-x-8 gap-y-2 md:mt-3 ${entry.jobs.length > 2 ? "md:grid-cols-3" : entry.jobs.length > 1 ? "md:grid-cols-2" : ""}`}>
-                  {entry.jobs.map((job) => (
-                    <div key={job.company} className="max-w-[34em] text-[15px] leading-normal md:text-base">
-                      <p className="leading-snug"><b className="font-semibold">{job.company}</b> <span className="text-[14px] text-mute md:block">{job.role}</span></p>
-                      <p className="mt-0.5 text-mute">{job.text}{job.link && <> <a href={job.link.href} className="text-white underline underline-offset-4">{job.link.label}</a></>}</p>
-                    </div>
-                  ))}
-                </div>
-                <ul aria-label="Tools and skills" className="mt-3 flex flex-wrap gap-1.5 md:mt-4">
-                  {entry.stack.map((tool) => <li key={tool} className="rounded-lg bg-tint px-2.5 py-1 text-[14px] leading-snug">{tool}</li>)}
-                </ul>
-              </div>
+              <p className="mt-2.5 text-[14px] leading-snug text-mute lg:mt-6 lg:text-[15px]">Tools: {entry.stack.join(", ")}</p>
             </div>
           ) }))} />
         </div>

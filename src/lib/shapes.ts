@@ -1,3 +1,4 @@
+import { career } from "./career";
 import land from "@/data/land.json";
 import scenes from "@/data/scenes.json";
 
@@ -181,20 +182,6 @@ const street: Shape = {
   },
 };
 
-/* ---------- Rings behind the photo ---------- */
-
-const RINGS = 15, FIRST = 26, MORE = 8;
-const rings = Array.from({ length: RINGS }, (_, ring) => Array.from({ length: FIRST + ring * MORE }, (_, k) => ({ ring, turn: (k / (FIRST + ring * MORE)) * Math.PI * 2 }))).flat();
-const halo: Shape = {
-  width: 2, height: 2, count: rings.length,
-  place(i, time, _picked, spot) {
-    const { ring, turn } = rings[i], far = ring / (RINGS - 1), pulse = 0.5 + 0.5 * Math.sin(time * 0.0014 - ring * 0.55);
-    const angle = turn + time * 0.00004 * (ring % 2 ? 1 : -1), radius = 0.34 + far * 0.64;
-    spot.x = 1 + Math.cos(angle) * radius; spot.y = 1 + Math.sin(angle) * radius;
-    spot.blue = 1 - pulse * 0.45; spot.light = (1 - far * 0.82) * (0.62 + 0.38 * pulse); spot.size = 0.0085 * (1 - far * 0.45) * (0.85 + 0.3 * pulse);
-  },
-};
-
 /* ---------- Funnel: 5 tiers, a wide mouth and a narrow spout ---------- */
 
 const TIERS = 5, ROWS = 5, WIDE = 31;
@@ -245,28 +232,12 @@ const funnel: Shape = {
   },
 };
 
-/* ---------- Career: 5 columns that line up with the year buttons ---------- */
-
-const ACROSS = 11, UP = 4;
-const steps = [0, 1, 2, 3, 4].flatMap((year) => Array.from({ length: ACROSS * UP * (year + 1) }, (_, k) => ({ year, column: k % ACROSS, row: Math.floor(k / ACROSS) })));
-/** Each year stacks on the one before. picked goes from 0 to 5. */
-const career: Shape = {
-  width: 5, height: 1, count: steps.length, stretch: true,
-  place(i, _time, picked, spot) {
-    const { year, column, row } = steps[i];
-    spot.x = year + 0.09 + (column / (ACROSS - 1)) * 0.82;
-    spot.y = 0.97 - (row / (UP * 5 - 1)) * 0.92;
-    fill(spot, picked + 0.12, year, year + (row / (UP * (year + 1))) * 0.5, 2, 2.9);
-  },
-};
-
 export const shapes = {
   globe: globeShape,
   shuttle: busShape,
   "obito-digital": skyline,
   "wellness-pro-academy": crowd,
   "elevate-living-estates": street,
-  halo,
   funnel,
   career,
 } satisfies Record<string, Shape>;

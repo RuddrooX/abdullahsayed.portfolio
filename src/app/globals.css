@@ -104,9 +104,16 @@ body:has(.home) { background: #0a1a3a; }
 @supports (animation-timeline: scroll()) { .read-bar { animation: read linear both; animation-timeline: scroll(); } }
 @keyframes read { to { transform: scaleX(1); } }
 
-/* The photo settles into place as the page reaches it */
-@supports (animation-timeline: view()) { .me-rise { animation: me-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; } }
-@keyframes me-rise { from { transform: translateY(9%) scale(0.96); opacity: 0.2; } to { transform: none; opacity: 1; } }
+/* City names on the globe. The dot sits exactly on the city. */
+.city { position: absolute; top: 0; left: 0; padding-inline: 11px; margin-top: -21px; opacity: 0; color: #fff; font-size: 13px; font-weight: 500; line-height: 20px; white-space: nowrap; text-shadow: 0 0 3px #0a1a3a, 0 0 3px #0a1a3a, 0 0 5px #0a1a3a; }
+.city::before { content: ""; position: absolute; left: -4px; top: 17px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-sky); }
+.city[data-flip="true"]::before { left: auto; right: -4px; }
+.home-city::before { background: #fff; scale: 1.35; }
+@media (min-width: 500px) { .city { font-size: 15px; } }
+
+/* The line under the years, filled by scrolling */
+.years { position: relative; }
+.years::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 2px; background: #fff; transform-origin: left; transform: scaleX(var(--through, 0)); }
 
 /* A soft blue light around Abdullah in the competition photos */
 .me { filter: drop-shadow(0 0 5px rgb(143 178 255 / 0.75)) drop-shadow(0 0 22px rgb(31 94 255 / 0.7)); }
